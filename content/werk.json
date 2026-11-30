@@ -61,12 +61,36 @@
         "fr": "En ligne depuis octobre 2026",
         "en": "Live since October 2026"
       },
-      "resultaat": { "nl": "", "fr": "", "en": "" },
+      "resultaat": {
+        "nl": "Nu voor elke vereniging beschikbaar als Ladle",
+        "fr": "Désormais disponible pour toute association sous le nom Ladle",
+        "en": "Now available to every club as Ladle"
+      },
       "geleverd": {
         "nl": "Webapp · Betalingen · E-mail · Hosting",
         "fr": "Application web · Paiements · E-mail · Hébergement",
         "en": "Web app · Payments · Email · Hosting"
       },
+      "knoppen": [
+        {
+          "tekst": {
+            "nl": "Probeer de demo",
+            "fr": "Essayer la démo (en néerlandais)",
+            "en": "Try the demo (in Dutch)"
+          },
+          "url": "https://demo.mobiussystems.be",
+          "stijl": "primair"
+        },
+        {
+          "tekst": {
+            "nl": "Vraag jullie bestelsite aan",
+            "fr": "Demander votre site de commande (en néerlandais)",
+            "en": "Request your ordering site (in Dutch)"
+          },
+          "url": "https://ladle.mobiussystems.be",
+          "stijl": "secundair"
+        }
+      ],
       "weergave": "telefoon",
       "schermen": [
         {

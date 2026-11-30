@@ -226,6 +226,34 @@ content:
               - { name: nl, label: "Nederlands", type: string }
               - { name: fr, label: "Français", type: string }
               - { name: en, label: "English", type: string }
+          - name: knoppen
+            label: "Knoppen (bv. naar een demo)"
+            description: "Knoppen onder de case, bv. naar een demo. De link moet met https:// beginnen."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.tekst.nl}"
+            fields:
+              - name: tekst
+                label: "Tekst op de knop"
+                type: object
+                fields:
+                  - { name: nl, label: "Nederlands", type: string }
+                  - { name: fr, label: "Français", type: string }
+                  - { name: en, label: "English", type: string }
+              - name: url
+                label: "Link (begint met https://)"
+                type: string
+              - name: stijl
+                label: "Stijl"
+                type: select
+                options:
+                  values:
+                    - name: primair
+                      label: "Opvallend (blauw)"
+                    - name: secundair
+                      label: "Rustig (omlijnd)"
           - name: weergave
             label: "Weergave screenshots"
             type: select

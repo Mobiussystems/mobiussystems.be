@@ -221,6 +221,12 @@ function caseArticle(ctx, c, index) {
   if (t(c.resultaat, lang)) facts.push(`<div><dt>${esc(ui.resultaat)}</dt><dd>${esc(t(c.resultaat, lang))}</dd></div>`);
   if (t(c.geleverd, lang)) facts.push(`<div><dt>${esc(ui.geleverd)}</dt><dd>${esc(t(c.geleverd, lang))}</dd></div>`);
 
+  // Knoppen naar een demo of een aanvraagpagina (enkel https-links).
+  const knoppen = (c.knoppen || [])
+    .filter((k) => k && /^https:\/\//.test(k.url || '') && t(k.tekst, lang))
+    .map((k) => `<a class="btn ${k.stijl === 'secundair' ? 'btn-secondary' : 'btn-primary'}" href="${esc(k.url)}">${esc(t(k.tekst, lang))}</a>`)
+    .join('');
+
   const schermen = (c.schermen || []).filter((s) => s && s.afbeelding);
   let media = '';
   if (schermen.length && c.weergave === 'browser') {
@@ -249,6 +255,7 @@ function caseArticle(ctx, c, index) {
       ${t(c.beschrijving, lang) ? `<p class="case-desc">${esc(t(c.beschrijving, lang))}</p>` : ''}
       ${(c.punten || []).length ? `<ul class="checklist">${c.punten.map((p) => `<li>${check}<span>${esc(t(p, lang))}</span></li>`).join('')}</ul>` : ''}
       ${facts.length ? `<dl class="facts">${facts.join('')}</dl>` : ''}
+      ${knoppen ? `<p class="case-actions">${knoppen}</p>` : ''}
     </div>
     ${media}
   </article>`;
