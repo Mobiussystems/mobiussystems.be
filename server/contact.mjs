@@ -112,6 +112,7 @@ async function sendMail(msg) {
     msg.bedrijf ? `Bedrijf/vereniging: ${msg.bedrijf}` : null,
     `Taal: ${msg.taal.toUpperCase()}`,
     '',
+    msg.dienst ? `Dienst: ${msg.dienst}` : null,
     msg.bericht,
   ].filter((l) => l !== null);
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;color:#0b0d12">
@@ -122,6 +123,7 @@ async function sendMail(msg) {
 ${msg.bedrijf ? `<tr><td style="padding:2px 16px 2px 0;color:#555b66">Bedrijf</td><td>${esc(msg.bedrijf)}</td></tr>` : ''}
 <tr><td style="padding:2px 16px 2px 0;color:#555b66">Taal</td><td>${esc(msg.taal.toUpperCase())}</td></tr>
 </table>
+${msg.dienst ? `<p>Dienst: ${esc(msg.dienst)}</p>` : ''}
 <div style="white-space:pre-wrap;border-left:3px solid #2440e6;padding-left:12px">${esc(msg.bericht)}</div>
 <p style="margin-top:20px;color:#555b66;font-size:13px">Antwoord gewoon op deze e-mail om ${esc(msg.naam)} te bereiken.</p>
 </div>`;
@@ -162,7 +164,7 @@ function reply(res, wantsJson, lang, status, result) {
     return;
   }
   const r = REDIRECTS[lang] || REDIRECTS.nl;
-  res.writeHead(303, { location: result.ok ? r.ok : r.fout, 'cache-control': 'no-store' });
+  res.writeHead(303, { location: result.sent ? r.ok : r.fout, 'cache-control': 'no-store' });
   res.end();
 }
 
@@ -203,11 +205,16 @@ const server = http.createServer(async (req, res) => {
 
   const lang = ['nl', 'fr', 'en'].includes(data.taal) ? data.taal : 'nl';
 
-  // Spamval: verborgen veld ingevuld of te snel verstuurd -> doen alsof het lukte.
+  // Alleen een door de maildienst aanvaard bericht mag naar de bedankpagina.
   const t = Number(data.t);
-  if (clean(data.website, 200) || (t && Date.now() - t < 3000)) {
+  if (clean(data.website, 200)) {
     console.log(`spam genegeerd (${clientIp(req)})`);
     reply(res, wantsJson, lang, 200, { ok: true });
+    return;
+  }
+
+  if (t && Date.now() - t < 3000) {
+    reply(res, wantsJson, lang, 422, { ok: false, error: 'invalid' });
     return;
   }
 
@@ -215,6 +222,7 @@ const server = http.createServer(async (req, res) => {
     naam: oneLine(data.naam, 100),
     email: oneLine(data.email, 200),
     bedrijf: oneLine(data.bedrijf, 150),
+    dienst: oneLine(data.dienst, 100),
     bericht: clean(data.bericht, 5000),
     taal: lang,
   };
@@ -231,7 +239,7 @@ const server = http.createServer(async (req, res) => {
   try {
     await sendMail(msg);
     console.log(`bericht doorgestuurd (${lang})`);
-    reply(res, wantsJson, lang, 200, { ok: true });
+    reply(res, wantsJson, lang, 200, { ok: true, sent: true });
   } catch (e) {
     console.error('versturen mislukt:', e.message);
     reply(res, wantsJson, lang, 502, { ok: false, error: 'send' });

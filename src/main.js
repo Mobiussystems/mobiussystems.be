@@ -40,6 +40,13 @@
   var form = document.querySelector('[data-contact-form]');
   if (!form || !window.fetch) return;
 
+  var service = form.querySelector('[name="dienst"]');
+  document.querySelectorAll('[data-service]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (service) service.value = link.dataset.service;
+    });
+  });
+
   var started = Date.now();
   var timeField = form.querySelector('[data-form-time]');
   if (timeField) timeField.value = String(started);
@@ -64,6 +71,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (button.disabled) return;
     if (!form.checkValidity()) {
       form.reportValidity();
       show('error', form.dataset.msgInvalid);
@@ -84,6 +92,7 @@
       body: JSON.stringify(data),
     })
       .then(function (res) {
+        if (!res.ok && res.status !== 422) throw new Error('Contact request failed');
         return res.json().catch(function () {
           return { ok: false };
         });
@@ -93,6 +102,7 @@
           form.reset();
           if (timeField) timeField.value = String(started);
           show('ok', form.dataset.msgOk);
+          if (json.sent && form.dataset.successUrl) window.location.assign(form.dataset.successUrl);
         } else if (json && json.error === 'invalid') {
           show('error', form.dataset.msgInvalid);
         } else {
