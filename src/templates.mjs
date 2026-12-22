@@ -325,8 +325,12 @@ export function homePage(ctx) {
           <h3>${esc(t(d.titel, lang))}</h3>
           <p>${esc(t(d.tekst, lang))}</p>
         </div>
-        <ul class="service-list">${(d.punten || []).map((p) => `<li>${esc(t(p, lang))}</li>`).join('')}</ul>
+        <ul class="service-list">${(d.punten || []).map((p) => {
+          const [name, ...description] = t(p, lang).split(' · ');
+          return description.length ? `<li><strong>${esc(name)}</strong> · ${esc(description.join(' · '))}</li>` : `<li>${esc(name)}</li>`;
+        }).join('')}</ul>
         <p class="service-price">${esc(t(d.prijs, lang))}</p>
+        <a class="btn btn-primary btn-sm" href="#contact">${esc(t({ nl: 'Vraag een offerte aan', fr: 'Demander un devis', en: 'Request a quote' }, lang))}</a>
       </div>`
         )
         .join('')}
