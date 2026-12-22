@@ -102,7 +102,29 @@
           form.reset();
           if (timeField) timeField.value = String(started);
           show('ok', form.dataset.msgOk);
-          if (json.sent && form.dataset.successUrl) window.location.assign(form.dataset.successUrl);
+          if (json.sent === true && form.dataset.successUrl) {
+            var redirect = function () { window.location.assign(form.dataset.successUrl); };
+            // De toestemmingsmodule mag dit pas activeren na expliciete toestemming.
+            if (window.mobiusAnalyticsConsent !== true || typeof window.gtag !== 'function') {
+              redirect();
+              return;
+            }
+            return new Promise(function (resolve) {
+              var done = false;
+              function finish() {
+                if (done) return;
+                done = true;
+                clearTimeout(timer);
+                resolve();
+              }
+              var timer = setTimeout(finish, 800);
+              try {
+                window.gtag('event', 'generate_lead', { event_callback: finish });
+              } catch (error) {
+                finish();
+              }
+            }).then(redirect);
+          }
         } else if (json && json.error === 'invalid') {
           show('error', form.dataset.msgInvalid);
         } else {

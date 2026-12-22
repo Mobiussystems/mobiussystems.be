@@ -307,7 +307,11 @@ export function homePage(ctx) {
         </div>
         <ul class="service-list">${(d.punten || []).map((p) => {
           const [name, ...description] = t(p, lang).split(' · ');
-          return description.length ? `<li><strong>${esc(name)}</strong> ${esc(description.join(' · '))}</li>` : `<li>${esc(name)}</li>`;
+          if (!description.length) return `<li>${esc(name)}</li>`;
+          const details = description.join(' · ');
+          const amount = details.match(/^(?:€\s*[\d.,]+|\d[\d., \u202f]*\s*€)(?=\s)/u);
+          if (!amount) return `<li><strong>${esc(name)}</strong> ${esc(details)}</li>`;
+          return `<li><strong class="package">${esc(name)} <span>${esc(amount[0])}</span></strong> ${esc(details.slice(amount[0].length).trim())}</li>`;
         }).join('')}</ul>
         <p class="service-price">${esc(t(d.prijs, lang))}</p>
         <a class="btn btn-primary btn-sm" data-service="${esc(t(d.titel, lang))}" href="#contact">${esc(ui.cta)}${arrow}</a>

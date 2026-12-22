@@ -1,6 +1,6 @@
 ---
 titel: Privacy policy
-bijgewerkt: 2026-11-10
+bijgewerkt: 2026-12-22
 ---
 Mobius Systems cares about your privacy. This policy explains which personal data I process when you visit this website or get in touch, why I do so and what your rights are.
 
@@ -13,7 +13,7 @@ Email: [aiko@mobiussystems.be](mailto:aiko@mobiussystems.be)
 
 ## What data do I process?
 
-**Through the contact form:** your name, your email address, the name of your company or organisation if you fill it in, and your message.
+**Through the contact form:** your name, your email address, the name of your company or organisation if you fill it in, the selected service and your message.
 
 **By email or phone:** the details you share yourself, such as your name, contact details and the content of your question.
 
@@ -58,3 +58,4 @@ If you are not satisfied with how your data is handled, you can lodge a complain
 ## Changes
 
 I may update this policy, for example when the website changes. The date of the latest update is shown at the top.
+
