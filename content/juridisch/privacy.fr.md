@@ -1,6 +1,6 @@
 ---
 titel: Politique de confidentialité
-bijgewerkt: 2026-11-10
+bijgewerkt: 2026-12-22
 ---
 Mobius Systems accorde de l'importance à votre vie privée. Cette déclaration explique quelles données personnelles je traite lorsque vous visitez ce site ou prenez contact, pourquoi je le fais et quels sont vos droits.
 
@@ -13,7 +13,7 @@ E-mail : [aiko@mobiussystems.be](mailto:aiko@mobiussystems.be)
 
 ## Quelles données sont traitées ?
 
-**Via le formulaire de contact :** votre nom, votre adresse e-mail, le nom de votre entreprise ou association si vous le remplissez, et votre message.
+**Via le formulaire de contact :** votre nom, votre adresse e-mail, le nom de votre entreprise ou association si vous le remplissez, le service sélectionné et votre message.
 
 **Par e-mail ou par téléphone :** les données que vous communiquez vous-même, comme votre nom, vos coordonnées et le contenu de votre demande.
 
@@ -58,3 +58,4 @@ Si vous n'êtes pas satisfait de la manière dont vos données sont traitées, v
 ## Modifications
 
 Je peux adapter cette déclaration, par exemple lorsque le site change. La date de la dernière modification figure en haut de la page.
+

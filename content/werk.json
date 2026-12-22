@@ -1,14 +1,18 @@
 {
-  "label": { "nl": "Werk", "fr": "Réalisations", "en": "Work" },
+  "label": {
+    "nl": "Werk",
+    "fr": "Réalisations",
+    "en": "Work"
+  },
   "titel": {
-    "nl": "Een greep uit recent werk",
-    "fr": "Quelques réalisations récentes",
-    "en": "A selection of recent work"
+    "nl": "Van eetfestijn tot webapp",
+    "fr": "Du repas associatif à l’application web",
+    "en": "From a club dinner to a web app"
   },
   "intro": {
-    "nl": "Geen sjablonen of voorbeeldprojecten: dit zijn tools die ik voor echte klanten bouwde, van ontwerp tot hosting.",
-    "fr": "Pas de modèles ni de projets fictifs : ce sont des outils que j'ai créés pour de vrais clients, du design à l'hébergement.",
-    "en": "No templates or sample projects: these are tools I built for real clients, from design to hosting."
+    "nl": "Hoe hou je als vrijwilliger bij wie besteld en betaald heeft? Bekijk de oplossing uit Aalst en probeer zelf de demo van Ladle.",
+    "fr": "Comment savoir qui a commandé et payé ? Découvrez le projet réalisé à Alost et essayez la démo de Ladle.",
+    "en": "How do volunteers keep track of orders and payments? See the project from Aalst and try the Ladle demo."
   },
   "cases": [
     {
@@ -57,19 +61,118 @@
       ],
       "status": "live",
       "statusTekst": {
-        "nl": "Live sinds oktober 2026",
-        "fr": "En ligne depuis octobre 2026",
-        "en": "Live since October 2026"
+        "nl": "Oorspronkelijke versie · oktober 2026",
+        "fr": "Version initiale · octobre 2026",
+        "en": "Original version · October 2026"
       },
       "resultaat": {
-        "nl": "Nu voor elke vereniging beschikbaar als Ladle",
-        "fr": "Désormais disponible pour toute association sous le nom Ladle",
-        "en": "Now available to every club as Ladle"
+        "nl": "De vrijwilligers zien bij afhaling welke gerechten al betaald zijn.",
+        "fr": "Au retrait, les bénévoles voient quels plats sont déjà payés.",
+        "en": "Volunteers can see which dishes have already been paid for at pickup."
       },
       "geleverd": {
         "nl": "Webapp · Betalingen · E-mail · Hosting",
         "fr": "Application web · Paiements · E-mail · Hébergement",
         "en": "Web app · Payments · Email · Hosting"
+      },
+      "knoppen": [],
+      "weergave": "telefoon",
+      "schermen": [
+        {
+          "afbeelding": "/media/bestelapp-start.png",
+          "bijschrift": {
+            "nl": "Bestellen",
+            "fr": "Commander",
+            "en": "Ordering"
+          },
+          "alt": {
+            "nl": "Startscherm van de bestelapp met de knop Bestel nu",
+            "fr": "Écran d'accueil de l'application avec le bouton Commander",
+            "en": "Start screen of the ordering app with the Order now button"
+          }
+        },
+        {
+          "afbeelding": "/media/bestelapp-bestelling.png",
+          "bijschrift": {
+            "nl": "Gegevens en levering",
+            "fr": "Coordonnées et livraison",
+            "en": "Details and delivery"
+          },
+          "alt": {
+            "nl": "Bestelling met totaalbedrag en keuze tussen afhalen en thuislevering",
+            "fr": "Commande avec montant total et choix entre retrait et livraison",
+            "en": "Order with total amount and a choice between pickup and delivery"
+          }
+        },
+        {
+          "afbeelding": "/media/bestelapp-scannen.png",
+          "bijschrift": {
+            "nl": "Scannen bij afhaling",
+            "fr": "Scan au retrait",
+            "en": "Scanning at pickup"
+          },
+          "alt": {
+            "nl": "Scanmodus waarmee leden de QR-code van een klant scannen",
+            "fr": "Mode scan permettant aux membres de scanner le QR code d'un client",
+            "en": "Scan mode that members use to scan a customer's QR code"
+          }
+        }
+      ]
+    },
+    {
+      "zichtbaar": true,
+      "categorie": {
+        "nl": "Eigen product · Verenigingen",
+        "fr": "Produit Mobius Systems · Associations",
+        "en": "Our product · Clubs"
+      },
+      "titel": {
+        "nl": "Ladle voor verenigingen",
+        "fr": "Ladle pour les associations",
+        "en": "Ladle for clubs"
+      },
+      "klant": {
+        "nl": "Een product van Mobius Systems",
+        "fr": "Un produit de Mobius Systems",
+        "en": "A Mobius Systems product"
+      },
+      "beschrijving": {
+        "nl": "Organiseer je een eetfestijn, fuif of verkoopactie? Met Ladle laat je bezoekers vooraf bestellen en betalen. Probeer in de demo hoe een bezoeker een bestelling plaatst.",
+        "fr": "Vous organisez un repas, une soirée ou une vente de soutien ? Avec Ladle, les participants commandent et paient en ligne. Testez le parcours de commande dans la démo.",
+        "en": "Running a dinner, party or fundraiser? With Ladle, guests can order and pay in advance. Try the demo to see the ordering process from a guest’s perspective."
+      },
+      "punten": [
+        {
+          "nl": "Bestellingen voor afhaling, levering of ter plaatse",
+          "fr": "Commandes à emporter, en livraison ou sur place",
+          "en": "Orders for pickup, delivery or dining in"
+        },
+        {
+          "nl": "Ticketverkoop in meerdere prijsgolven",
+          "fr": "Billetterie avec tarifs par phase",
+          "en": "Ticket sales in multiple price tiers"
+        },
+        {
+          "nl": "QR-codes scannen bij afhaling",
+          "fr": "Scan des codes QR au retrait",
+          "en": "QR code scanning at pickup"
+        }
+      ],
+      "status": "live",
+      "statusTekst": {
+        "nl": "Demo beschikbaar",
+        "fr": "Démo disponible en néerlandais",
+        "en": "Demo available in Dutch"
+      },
+      "resultaat": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      },
+      "geleverd": {
+        "nl": "",
+        "fr": "",
+        "en": ""
       },
       "knoppen": [
         {
@@ -91,36 +194,8 @@
           "stijl": "secundair"
         }
       ],
-      "weergave": "telefoon",
-      "schermen": [
-        {
-          "afbeelding": "/media/bestelapp-start.png",
-          "bijschrift": { "nl": "Bestellen", "fr": "Commander", "en": "Ordering" },
-          "alt": {
-            "nl": "Startscherm van de bestelapp met de knop Bestel nu",
-            "fr": "Écran d'accueil de l'application avec le bouton Commander",
-            "en": "Start screen of the ordering app with the Order now button"
-          }
-        },
-        {
-          "afbeelding": "/media/bestelapp-bestelling.png",
-          "bijschrift": { "nl": "Gegevens en levering", "fr": "Coordonnées et livraison", "en": "Details and delivery" },
-          "alt": {
-            "nl": "Bestelling met totaalbedrag en keuze tussen afhalen en thuislevering",
-            "fr": "Commande avec montant total et choix entre retrait et livraison",
-            "en": "Order with total amount and a choice between pickup and delivery"
-          }
-        },
-        {
-          "afbeelding": "/media/bestelapp-scannen.png",
-          "bijschrift": { "nl": "Scannen bij afhaling", "fr": "Scan au retrait", "en": "Scanning at pickup" },
-          "alt": {
-            "nl": "Scanmodus waarmee leden de QR-code van een klant scannen",
-            "fr": "Mode scan permettant aux membres de scanner le QR code d'un client",
-            "en": "Scan mode that members use to scan a customer's QR code"
-          }
-        }
-      ]
+      "weergave": "browser",
+      "schermen": []
     },
     {
       "zichtbaar": false,
@@ -172,7 +247,11 @@
         "fr": "En finalisation",
         "en": "In final stage"
       },
-      "resultaat": { "nl": "", "fr": "", "en": "" },
+      "resultaat": {
+        "nl": "",
+        "fr": "",
+        "en": ""
+      },
       "geleverd": {
         "nl": "Website · Boekingen · Webshop · Hosting",
         "fr": "Site web · Réservations · Boutique · Hébergement",
@@ -183,7 +262,11 @@
     }
   ],
   "labo": {
-    "titel": { "nl": "Uit het labo", "fr": "Au labo", "en": "From the lab" },
+    "titel": {
+      "nl": "Uit het labo",
+      "fr": "Au labo",
+      "en": "From the lab"
+    },
     "intro": {
       "nl": "Eigen projecten waarin ik nieuwe technieken uittest voor ik ze bij klanten inzet.",
       "fr": "Des projets personnels où je teste de nouvelles techniques avant de les utiliser chez mes clients.",
@@ -191,8 +274,16 @@
     },
     "items": [
       {
-        "label": { "nl": "Webapp · Sport", "fr": "Application web · Sport", "en": "Web app · Fitness" },
-        "titel": { "nl": "Primal Fitness Tracker", "fr": "Primal Fitness Tracker", "en": "Primal Fitness Tracker" },
+        "label": {
+          "nl": "Webapp · Sport",
+          "fr": "Application web · Sport",
+          "en": "Web app · Fitness"
+        },
+        "titel": {
+          "nl": "Primal Fitness Tracker",
+          "fr": "Primal Fitness Tracker",
+          "en": "Primal Fitness Tracker"
+        },
         "tekst": {
           "nl": "Trainingen loggen tijdens het sporten: rondes, gewichten, volume en reeksen, met accounts op uitnodiging.",
           "fr": "Enregistrer ses entraînements en pleine séance : tours, charges, volume et séries, avec des comptes sur invitation.",
@@ -200,8 +291,16 @@
         }
       },
       {
-        "label": { "nl": "Infrastructuur", "fr": "Infrastructure", "en": "Infrastructure" },
-        "titel": { "nl": "Eigen serverinfrastructuur", "fr": "Infrastructure serveur personnelle", "en": "Own server infrastructure" },
+        "label": {
+          "nl": "Infrastructuur",
+          "fr": "Infrastructure",
+          "en": "Infrastructure"
+        },
+        "titel": {
+          "nl": "Eigen serverinfrastructuur",
+          "fr": "Infrastructure serveur personnelle",
+          "en": "Own server infrastructure"
+        },
         "tekst": {
           "nl": "Virtualisatie met Proxmox, inloggen met passkeys, monitoring en automatische back-ups voor elke app.",
           "fr": "Virtualisation avec Proxmox, connexion par passkeys, monitoring et sauvegardes automatiques pour chaque application.",

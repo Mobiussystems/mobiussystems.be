@@ -77,7 +77,7 @@ export function layout(ctx, { pageKey, title, description, body, jsonLd, noindex
   }).join('<span aria-hidden="true">/</span>');
 
   const home = routes.home;
-  const navItems = ['werk', 'diensten', 'werkwijze', 'over']
+  const navItems = ['diensten', 'werk', 'werkwijze', 'over']
     .map((k) => `<li><a href="${home}#${k}">${esc(ui.nav[k])}</a></li>`)
     .join('');
 
@@ -279,7 +279,7 @@ export function homePage(ctx) {
     <p class="lead">${esc(t(hero.intro, lang))}</p>
     <div class="button-row">
       <a class="btn btn-primary btn-lg" href="#contact">${esc(t(hero.knopPrimair, lang))}${arrow}</a>
-      <a class="btn btn-secondary btn-lg" href="#werk">${esc(t(hero.knopSecundair, lang))}</a>
+      <a class="btn btn-secondary btn-lg" href="#diensten">${esc(t(hero.knopSecundair, lang))}</a>
     </div>
   </div>
   ${heroFigure(lang)}
@@ -293,8 +293,37 @@ export function homePage(ctx) {
   </div>
 </section>
 
+<section class="section-tint" id="diensten" aria-labelledby="diensten-titel">
+  <div class="section wrap">
+    ${sectionHead(lang, 1, c.diensten, 'diensten')}
+    <div class="services">
+      ${(c.diensten.items || [])
+        .map(
+          (d) => `<div class="service">
+        ${serviceIcon(d.icoon)}
+        <div class="service-head">
+          <h3>${esc(t(d.titel, lang))}</h3>
+          <p>${esc(t(d.tekst, lang))}</p>
+        </div>
+        <ul class="service-list">${(d.punten || []).map((p) => {
+          const [name, ...description] = t(p, lang).split(' · ');
+          if (!description.length) return `<li>${esc(name)}</li>`;
+          const details = description.join(' · ');
+          const amount = details.match(/^(?:€\s*[\d.,]+|\d[\d., \u202f]*\s*€)(?=\s)/u);
+          if (!amount) return `<li><strong>${esc(name)}</strong> ${esc(details)}</li>`;
+          return `<li><strong class="package">${esc(name)} <span>${esc(amount[0])}</span></strong> ${esc(details.slice(amount[0].length).trim())}</li>`;
+        }).join('')}</ul>
+        <p class="service-price">${esc(t(d.prijs, lang))}</p>
+        <a class="btn btn-primary btn-sm" data-service="${esc(t(d.titel, lang))}" href="#contact">${esc(ui.cta)}${arrow}</a>
+      </div>`
+        )
+        .join('')}
+    </div>
+  </div>
+</section>
+
 <section class="section wrap" id="werk" aria-labelledby="werk-titel">
-  ${sectionHead(lang, 1, werk, 'werk')}
+  ${sectionHead(lang, 2, werk, 'werk')}
   ${cases.map((cs, i) => caseArticle(ctx, cs, i)).join('\n')}
   ${
     werk.labo && (werk.labo.items || []).length
@@ -311,27 +340,6 @@ export function homePage(ctx) {
   </div>`
       : ''
   }
-</section>
-
-<section class="section-tint" id="diensten" aria-labelledby="diensten-titel">
-  <div class="section wrap">
-    ${sectionHead(lang, 2, c.diensten, 'diensten')}
-    <div class="services">
-      ${(c.diensten.items || [])
-        .map(
-          (d) => `<div class="service">
-        ${serviceIcon(d.icoon)}
-        <div class="service-head">
-          <h3>${esc(t(d.titel, lang))}</h3>
-          <p>${esc(t(d.tekst, lang))}</p>
-        </div>
-        <ul class="service-list">${(d.punten || []).map((p) => `<li>${esc(t(p, lang))}</li>`).join('')}</ul>
-        <p class="service-price">${esc(t(d.prijs, lang))}</p>
-      </div>`
-        )
-        .join('')}
-    </div>
-  </div>
 </section>
 
 <section class="section wrap" id="werkwijze" aria-labelledby="werkwijze-titel">
@@ -417,7 +425,7 @@ function contactForm(ctx) {
   const { lang } = ctx;
   const f = UI[lang].form;
   const s = ctx.settings;
-  return `<form class="contact-form" action="/api/contact" method="post" aria-label="${esc(f.aria)}" data-contact-form data-msg-ok="${esc(f.gelukt)}" data-msg-fail="${esc(f.mislukt)}" data-msg-invalid="${esc(f.ongeldig)}" data-msg-sending="${esc(f.bezig)}" data-email="${esc(s.email)}">
+  return `<form class="contact-form" action="/api/contact" method="post" aria-label="${esc(f.aria)}" data-contact-form data-success-url="${esc(ROUTES[lang].bedankt)}" data-msg-ok="${esc(f.gelukt)}" data-msg-fail="${esc(f.mislukt)}" data-msg-invalid="${esc(f.ongeldig)}" data-msg-sending="${esc(f.bezig)}" data-email="${esc(s.email)}">
       <input type="hidden" name="taal" value="${lang}">
       <input type="hidden" name="t" value="" data-form-time>
       <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -436,8 +444,15 @@ function contactForm(ctx) {
         <input id="c-bedrijf" name="bedrijf" type="text" autocomplete="organization" maxlength="150">
       </div>
       <div class="field">
+        <label for="c-dienst">${esc(f.dienst)}</label>
+        <select id="c-dienst" name="dienst">
+          <option value="">${esc(f.keuze)}</option>
+          ${(ctx.c.diensten.items || []).map((d) => `<option value="${esc(t(d.titel, lang))}">${esc(t(d.titel, lang))}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
         <label for="c-bericht">${esc(f.bericht)}</label>
-        <textarea id="c-bericht" name="bericht" rows="6" required minlength="10" maxlength="5000"></textarea>
+        <textarea id="c-bericht" name="bericht" placeholder="${esc(f.voorbeeld)}" rows="4" required minlength="10" maxlength="5000"></textarea>
       </div>
       <div class="form-foot">
         <button class="btn btn-light btn-lg" type="submit" data-submit>${esc(f.versturen)}${arrow}</button>

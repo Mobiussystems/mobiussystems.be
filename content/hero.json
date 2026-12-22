@@ -1,32 +1,36 @@
 {
   "label": {
-    "nl": "Webdesign & webapps — Grembergen, België",
-    "fr": "Webdesign & applications web — Grembergen, Belgique",
-    "en": "Web design & web apps — Grembergen, Belgium"
+    "nl": "Webdesign in Grembergen · Dendermonde",
+    "fr": "Création web à Grembergen · Termonde",
+    "en": "Web design in Grembergen · Dendermonde"
   },
   "titel": {
-    "nl": "Websites en webapps op maat, van eerste idee tot veilige hosting.",
-    "fr": "Des sites et applications web sur mesure, de l'idée à l'hébergement sécurisé.",
-    "en": "Custom websites and web apps, from first idea to secure hosting."
+    "nl": "Een website op maat van je zaak.",
+    "fr": "Un site à la mesure de votre activité.",
+    "en": "A website built around your business."
   },
   "intro": {
-    "nl": "Mobius Systems ontwerpt, bouwt en onderhoudt digitale tools voor kmo's, zelfstandigen en verenigingen. Eén aanspreekpunt, van het eerste gesprek tot lang na de lancering.",
-    "fr": "Mobius Systems conçoit, développe et entretient des outils numériques pour les PME, indépendants et associations. Un seul interlocuteur, du premier entretien à bien après la mise en ligne.",
-    "en": "Mobius Systems designs, builds and maintains digital tools for small businesses, freelancers and non-profits. One point of contact, from the first conversation to long after launch."
+    "nl": "Ik ben Aiko. Ik bouw websites en webapps voor zelfstandigen, kmo’s en verenigingen. Wil je dat klanten een offerte aanvragen, een afspraak boeken of online bestellen? Ik help je kiezen wat je nodig hebt.",
+    "fr": "Je suis Aiko. Je crée des sites et des applications web pour indépendants, PME et associations. Demandes de devis, réservations ou commandes en ligne, je vous aide à choisir les fonctions utiles à votre activité.",
+    "en": "I’m Aiko. I build websites and web apps for small businesses, freelancers and clubs. Tell me what you want customers to do, from requesting a quote to booking a visit or placing an order online."
   },
   "knopPrimair": {
-    "nl": "Plan een kennismaking",
-    "fr": "Planifier un premier contact",
-    "en": "Book an intro call"
+    "nl": "Vraag een offerte aan",
+    "fr": "Demander un devis",
+    "en": "Request a quote"
   },
   "knopSecundair": {
-    "nl": "Bekijk het werk",
-    "fr": "Voir les réalisations",
-    "en": "See the work"
+    "nl": "Bekijk de prijzen",
+    "fr": "Voir les tarifs",
+    "en": "See pricing"
   },
   "kerngegevens": [
     {
-      "titel": { "nl": "Eén aanspreekpunt", "fr": "Un seul interlocuteur", "en": "One point of contact" },
+      "titel": {
+        "nl": "Eén aanspreekpunt",
+        "fr": "Un seul interlocuteur",
+        "en": "One point of contact"
+      },
       "tekst": {
         "nl": "Je spreekt rechtstreeks met wie je project bouwt.",
         "fr": "Vous parlez directement à la personne qui réalise votre projet.",
@@ -34,7 +38,11 @@
       }
     },
     {
-      "titel": { "nl": "Hosting in de EU", "fr": "Hébergé dans l'UE", "en": "Hosted in the EU" },
+      "titel": {
+        "nl": "Hosting in de EU",
+        "fr": "Hébergé dans l'UE",
+        "en": "Hosted in the EU"
+      },
       "tekst": {
         "nl": "Je site draait op Europese servers, door mij beheerd.",
         "fr": "Votre site tourne sur des serveurs européens, gérés par mes soins.",
@@ -42,7 +50,11 @@
       }
     },
     {
-      "titel": { "nl": "NL · FR · EN", "fr": "NL · FR · EN", "en": "NL · FR · EN" },
+      "titel": {
+        "nl": "NL · FR · EN",
+        "fr": "NL · FR · EN",
+        "en": "NL · FR · EN"
+      },
       "tekst": {
         "nl": "Gesprekken en websites in drie talen.",
         "fr": "Échanges et sites web en trois langues.",
@@ -50,7 +62,11 @@
       }
     },
     {
-      "titel": { "nl": "Uit Grembergen", "fr": "Basé à Grembergen", "en": "Based in Grembergen" },
+      "titel": {
+        "nl": "Uit Grembergen",
+        "fr": "Basé à Grembergen",
+        "en": "Based in Grembergen"
+      },
       "tekst": {
         "nl": "Dichtbij voor ondernemers in Oost-Vlaanderen en daarbuiten.",
         "fr": "Proche des entrepreneurs de Flandre-Orientale et d'ailleurs.",

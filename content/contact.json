@@ -1,13 +1,17 @@
 {
-  "label": { "nl": "Contact", "fr": "Contact", "en": "Contact" },
+  "label": {
+    "nl": "Contact",
+    "fr": "Contact",
+    "en": "Contact"
+  },
   "titel": {
-    "nl": "Een project in gedachten?",
-    "fr": "Un projet en tête ?",
-    "en": "Have a project in mind?"
+    "nl": "Wat wil je laten bouwen?",
+    "fr": "Quel est votre projet ?",
+    "en": "What would you like to build?"
   },
   "intro": {
-    "nl": "Vertel kort wat je zoekt. Je krijgt binnen 24 uur een antwoord.",
-    "fr": "Décrivez brièvement ce que vous cherchez. Vous recevrez une réponse dans les 24 heures.",
-    "en": "Tell me briefly what you're looking for. You'll get a reply within 24 hours."
+    "nl": "Vertel me kort wat je nodig hebt. Ik antwoord binnen 24 uur met een voorstel of enkele gerichte vragen. Een offerte aanvragen is vrijblijvend.",
+    "fr": "Décrivez votre besoin en quelques mots. Je vous réponds sous 24 heures avec une proposition ou quelques questions. Le devis est sans engagement.",
+    "en": "Tell me what you need. I’ll reply within 24 hours with a proposal or a few questions. There’s no obligation to accept a quote."
   }
 }

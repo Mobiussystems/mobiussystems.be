@@ -1,6 +1,6 @@
 ---
 titel: Privacyverklaring
-bijgewerkt: 2026-11-10
+bijgewerkt: 2026-12-22
 ---
 Mobius Systems hecht belang aan je privacy. In deze verklaring lees je welke persoonsgegevens ik verwerk wanneer je deze website bezoekt of contact opneemt, waarom ik dat doe en welke rechten je hebt.
 
@@ -13,7 +13,7 @@ E-mail: [aiko@mobiussystems.be](mailto:aiko@mobiussystems.be)
 
 ## Welke gegevens verwerk ik?
 
-**Via het contactformulier:** je naam, je e-mailadres, de naam van je bedrijf of vereniging als je die invult, en je bericht.
+**Via het contactformulier:** je naam, je e-mailadres, de naam van je bedrijf of vereniging als je die invult, de gekozen dienst en je bericht.
 
 **Via e-mail of telefoon:** de gegevens die je zelf doorgeeft, zoals je naam, contactgegevens en de inhoud van je vraag.
 
@@ -58,3 +58,4 @@ Ben je niet tevreden over hoe ik met je gegevens omga, dan kan je een klacht ind
 ## Wijzigingen
 
 Ik kan deze verklaring aanpassen, bijvoorbeeld wanneer de website verandert. De datum van de laatste wijziging staat bovenaan.
+
