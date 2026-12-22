@@ -19,7 +19,11 @@ Email: [aiko@mobiussystems.be](mailto:aiko@mobiussystems.be)
 
 **Technical data:** like any web server, the server of this website keeps a log that includes your IP address, the time and the page requested. This is used only to keep the website secure and working properly.
 
-This website uses **no cookies**, no analytics services and no trackers. Fonts and images are loaded directly from this server, not through external services.
+## Analytics cookies
+
+With your consent, Mobius Systems uses Google Analytics 4 from Google Ireland Limited to improve the website. Google receives your IP address when connecting, browser and device information, pages viewed, referring site, scrolls, outbound clicks, downloads and a signal after a successful enquiry. We exclude form contents and disable ad personalisation.
+
+The **_ga** and **_ga_NK4MM67R24** cookies distinguish visitors and measure sessions for up to 180 days. Browser local storage remembers your choice for 180 days (mobius.analytics.v1). Use **Cookie settings** at the bottom of any page to withdraw consent, stop measurement and delete these cookies. You can also clear site data in your browser. See [Google’s privacy policy](https://policies.google.com/privacy?hl=en).
 
 ## Why, and on what legal basis?
 

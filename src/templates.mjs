@@ -111,6 +111,7 @@ export function layout(ctx, { pageKey, title, description, body, jsonLd, noindex
   <link rel="preload" href="/assets/fonts/inter-display-500.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css?v=${ctx.assetVersion}">
   <script src="/assets/flag.js?v=${ctx.assetVersion}"></script>
+  <script src="/assets/measurement.js?v=${ctx.assetVersion}" defer></script>
   <script src="/assets/main.js?v=${ctx.assetVersion}" defer></script>${ld}
 </head>
 <body>
@@ -143,7 +144,17 @@ function footer(ctx) {
   const ui = UI[lang];
   const s = ctx.settings;
   const r = ROUTES[lang];
-  return `<footer class="site-footer">
+  const [settings, title, copy, deny, accept] = {
+    nl: ['Cookiekeuze', 'Statistische cookies', 'Met je toestemming gebruikt Mobius Systems Google Analytics om bezoeken en verzonden aanvragen te meten. Je kunt je keuze onderaan elke pagina wijzigen.', 'Weigeren', 'Toestaan'],
+    fr: ['Gérer les cookies', 'Cookies statistiques', 'Avec votre accord, Mobius Systems utilise Google Analytics pour mesurer les visites et les demandes envoyées. Modifiez votre choix en bas de chaque page.', 'Refuser', 'Accepter'],
+    en: ['Cookie settings', 'Analytics cookies', 'With your permission, Mobius Systems uses Google Analytics to measure visits and submitted enquiries. You can change your choice at the bottom of any page.', 'Decline', 'Accept']
+  }[lang];
+  return `<aside id="analytics-choice" aria-labelledby="analytics-title" hidden>
+    <strong id="analytics-title">${title}</strong>
+    <p>${copy} <a href="${r.privacy}">${esc(ui.privacy)}</a></p>
+    <div><button type="button" value="no">${deny}</button><button type="button" value="yes">${accept}</button></div>
+  </aside>
+<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-id">
       <a class="brand brand-inverse" href="${r.home}" aria-label="${esc(ui.naarBoven)}">${logoMark()}<span class="brand-name">${esc(s.bedrijfsnaam)}</span></a>
@@ -151,6 +162,7 @@ function footer(ctx) {
       <p class="mono">${esc(ui.footer.ondernemingsnr)} ${esc(s.ondernemingsnummer)} · ${esc(ui.footer.btw)} ${esc(s.btwNummer)}</p>
     </div>
     <nav class="footer-nav" aria-label="${esc(ui.footer.juridisch)}">
+      <button id="analytics-settings" type="button" hidden>${settings}</button>
       <a href="${r.privacy}">${esc(ui.privacy)}</a>
       <a href="${r.voorwaarden}">${esc(ui.voorwaarden)}</a>
       <span>© ${ctx.year} ${esc(s.bedrijfsnaam)}</span>

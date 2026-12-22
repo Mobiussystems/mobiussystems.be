@@ -19,7 +19,11 @@ E-mail: [aiko@mobiussystems.be](mailto:aiko@mobiussystems.be)
 
 **Technische gegevens:** zoals elke webserver houdt de server van deze website een logboek bij met onder meer je IP-adres, het tijdstip en de opgevraagde pagina. Dat dient enkel om de website veilig en goed werkend te houden.
 
-Deze website gebruikt **geen cookies**, geen analysediensten en geen trackers. Lettertypes en afbeeldingen worden rechtstreeks vanaf deze server geladen, niet via externe diensten.
+## Statistische cookies
+
+Alleen met je toestemming gebruikt Mobius Systems Google Analytics 4 van Google Ireland Limited om de website te verbeteren. Google ontvangt onder meer je IP-adres bij de verbinding, browser- en apparaatgegevens, bezochte pagina’s, de verwijzende website, scrolls, uitgaande klikken, downloads en een melding bij een succesvol verzonden aanvraag. We sturen de ingevulde velden niet mee. Advertentiepersonalisatie staat uit.
+
+De cookies **_ga** en **_ga_NK4MM67R24** onderscheiden bezoekers en meten sessies gedurende maximaal 180 dagen. Je keuze wordt 180 dagen onthouden in de lokale browseropslag (mobius.analytics.v1). Via **Cookiekeuze** onderaan elke pagina kun je je toestemming intrekken. Dat stopt de meting en verwijdert deze cookies. Je kunt ook de sitegegevens in je browser wissen. Meer informatie vind je in [het privacybeleid van Google](https://policies.google.com/privacy?hl=nl).
 
 ## Waarom en op welke grond?
 

@@ -19,7 +19,11 @@ E-mail : [aiko@mobiussystems.be](mailto:aiko@mobiussystems.be)
 
 **Données techniques :** comme tout serveur web, le serveur de ce site tient un journal contenant notamment votre adresse IP, l'heure et la page demandée. Ce journal sert uniquement à garder le site sûr et fonctionnel.
 
-Ce site n'utilise **aucun cookie**, aucun service d'analyse et aucun traceur. Les polices et images sont chargées directement depuis ce serveur, sans services externes.
+## Cookies statistiques
+
+Avec votre consentement, Mobius Systems utilise Google Analytics 4 de Google Ireland Limited pour améliorer le site. Google reçoit notamment votre adresse IP lors de la connexion, des informations sur le navigateur et l’appareil, les pages consultées, le site référent, les défilements, les clics sortants, les téléchargements et un signal après l’envoi réussi d’une demande. Les champs saisis sont exclus. La personnalisation publicitaire est désactivée.
+
+Les cookies **_ga** et **_ga_NK4MM67R24** distinguent les visiteurs et mesurent les sessions pendant 180 jours maximum. Le stockage local du navigateur conserve votre choix pendant 180 jours (mobius.analytics.v1). Utilisez **Gérer les cookies** en bas de page pour retirer votre accord, arrêter la mesure et supprimer ces cookies. Vous pouvez aussi effacer les données du site dans votre navigateur. Consultez les [règles de confidentialité de Google](https://policies.google.com/privacy?hl=fr).
 
 ## Pourquoi et sur quelle base ?
 
