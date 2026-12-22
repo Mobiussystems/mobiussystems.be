@@ -3,20 +3,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const js = readFileSync(new URL('../static/assets/measurement.js', import.meta.url), 'utf8');
-function setup(saved) {
+function setup(saved, sessionStorage, pathname = '/en/') {
   const no = {value:'no'}, yes = {value:'yes'}, settings = {};
   const panel = { querySelectorAll: () => [no, yes], querySelector: () => ({focus(){}}) };
   const events = {}, scripts = [], deleted = [];
   let reloads = 0;
   const context = {
-    location:{ origin:'https://mobiussystems.be', pathname:'/en/', search:'?name=private', reload(){reloads++;} },
+    location:{ origin:'https://mobiussystems.be', pathname, search:'?name=private', reload(){reloads++;} },
     document:{
       referrer:'https://source.example/path?name=private',
       head:{ appendChild: s => scripts.push(s) }, createElement:()=>({}),
       querySelector: s => s.endsWith('choice') ? panel : settings,
       set cookie(s){deleted.push(s)}
     },
-    window:{addEventListener:(k,v)=>events[k]=v}, URL,
+    sessionStorage, window:{addEventListener:(k,v)=>events[k]=v}, URL,
     localStorage:{ getItem:()=>saved, setItem:(k,v)=>{saved=v;} },
     setTimeout(){}, clearTimeout(){}
   };
@@ -54,3 +54,31 @@ test('Opt in once, restrict ads, strip query strings and withdraw',()=>{
   assert.equal(t.reloads(),1);
   assert.match(t.deleted.at(-1),/^_ga_NK4MM67R24=; Max-Age=0/);
 });
+
+for (const path of ['/bedankt/', '/fr/merci/', '/en/thank-you/']) {
+  test('Confirmed lead survives slow tag, only once on ' + path, () => {
+    const items = new Map();
+    const storage = { getItem:k=>items.get(k), setItem:(k,v)=>items.set(k,v), removeItem:k=>items.delete(k) };
+    const t = setup(null, storage);
+    assert.equal(t.win.mobiusQueueLead(path), false);
+    t.yes.onclick();
+    const count = page => Array.from(page.win.dataLayer || []).filter(e=>e[1]==='generate_lead').length;
+    assert.equal(count(setup(t.saved(),storage,path)),0);
+    assert.equal(t.win.mobiusQueueLead(path),true);
+    assert.equal(count(t),0);
+    const next = setup(t.saved(),storage,path);
+    assert.equal(count(next),1);
+    next.scripts[0].onload();
+    assert.equal(count(next),1);
+    assert.equal(count(setup(t.saved(),storage,path)),0);
+    t.win.mobiusQueueLead(path);
+    assert.equal(count(setup(t.saved(),storage,'/privacy/')),0);
+    assert.equal(count(setup(t.saved(),storage,path)),0);
+    t.win.mobiusQueueLead(path);
+    assert.equal(count(setup(null,storage,path)),0);
+    assert.equal(items.size,0);
+    t.win.mobiusQueueLead(path);
+    t.no.onclick();
+    assert.equal(items.size,0);
+  });
+}
