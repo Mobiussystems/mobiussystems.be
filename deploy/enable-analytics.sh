@@ -5,7 +5,7 @@ cd /opt/mobiussystems/repo
 target=/etc/caddy/mobiussystems.caddy
 test -f /var/www/mobiussystems.be/assets/measurement.js
 cmp static/assets/measurement.js /var/www/mobiussystems.be/assets/measurement.js
-cmp "$target" <(git show 8a68403504f066b888cd310178c8df2e143ef1e0:deploy/mobiussystems.caddy) || {
+echo "2b397f08f48d6dbb282fcde144b11c138145f80581a7e3e844ffa6d3876fe8f6  $target" | sha256sum -c - || {
   echo "Lokale Caddy-configuratie wijkt af. Controleer het verschil eerst."
   exit 1
 }
