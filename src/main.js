@@ -104,7 +104,12 @@
           show('ok', form.dataset.msgOk);
           if (json.sent === true && form.dataset.successUrl) {
             var redirect = function () { window.location.assign(form.dataset.successUrl); };
-            // De toestemmingsmodule mag dit pas activeren na expliciete toestemming.
+            // Meet op de bedankpagina zodat navigatie het verzoek niet onderbreekt.
+            if (window.mobiusQueueLead && window.mobiusQueueLead(form.dataset.successUrl)) {
+              redirect();
+              return;
+            }
+            // Zonder tabopslag blijft de bestaande directe meting beschikbaar.
             if (window.mobiusAnalyticsConsent !== true || typeof window.gtag !== 'function') {
               redirect();
               return;

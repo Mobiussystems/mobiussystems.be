@@ -2,6 +2,7 @@
   'use strict';
   const id = 'G-NK4MM67R24';
   const key = 'mobius.analytics.v1';
+  const pendingKey = 'mobius.pendingLead.v1';
   const lifetime = 180 * 86400;
   const panel = document.querySelector('#analytics-choice');
   const settings = document.querySelector('#analytics-settings');
@@ -25,7 +26,36 @@
     }
   }
 
+  // Alleen na een bevestigde verzending. Bewaar geen formuliergegevens.
+  window.mobiusQueueLead = function (path) {
+    const consent = read();
+    if (!active || window['ga-disable-' + id] || !consent?.allow) return false;
+    try {
+      sessionStorage.setItem(pendingKey, JSON.stringify({ path, time: Date.now(), until: consent.until }));
+      return true;
+    } catch { return false; }
+  };
+
+  function consumeLead() {
+    try {
+      const raw = sessionStorage.getItem(pendingKey);
+      if (!raw) return;
+      sessionStorage.removeItem(pendingKey);
+      const lead = JSON.parse(raw);
+      const consent = read();
+      const age = Date.now() - lead.time;
+      if (active && consent?.allow && consent.until === lead.until &&
+          !window['ga-disable-' + id] && age >= 0 && age < 60000 &&
+          lead.path === location.pathname &&
+          ['/bedankt/', '/fr/merci/', '/en/thank-you/'].includes(lead.path)) {
+        // De lokale gtag-wachtrij bestaat al tijdens het laden van het script.
+        window.gtag('event', 'generate_lead', { send_to: id });
+      }
+    } catch { /* Opslag kan geblokkeerd zijn. */ }
+  }
+
   function stop() {
+    try { sessionStorage.removeItem(pendingKey); } catch {}
     clearTimeout(timer);
     window.mobiusAnalyticsConsent = false;
     window['ga-disable-' + id] = true;
@@ -93,4 +123,5 @@
   window.addEventListener('storage', e => { if (!e.key || e.key === key) sync(); });
   window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
   sync();
+  consumeLead();
 })();
