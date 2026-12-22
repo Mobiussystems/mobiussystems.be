@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 const script = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-for (const mode of ['accepted', 'declined', 'blocked', 'throws', 'spam', 'invalid', 'missing']) {
+for (const mode of ['queued', 'accepted', 'declined', 'blocked', 'throws', 'spam', 'invalid', 'missing']) {
   test(mode, async () => {
     const redirects = [], calls = [];
     let submit;
@@ -20,6 +20,11 @@ for (const mode of ['accepted', 'declined', 'blocked', 'throws', 'spam', 'invali
       fetch: async () => ({ ok: true, json: async () => mode === 'invalid'
         ? { ok: false, error: 'invalid' } : { ok: true, sent: mode !== 'spam' } })
     };
+    const queued = [];
+    if (mode === 'queued') {
+      window.mobiusAnalyticsConsent = false;
+      window.mobiusQueueLead = path => { queued.push(path); return true; };
+    }
     if (mode !== 'missing') window.gtag = (...args) => {
       calls.push(args);
       if (mode === 'throws') throw Error('unavailable');
@@ -38,6 +43,7 @@ for (const mode of ['accepted', 'declined', 'blocked', 'throws', 'spam', 'invali
     submit({ preventDefault() {} });
     for (let i = 0; button.disabled && i < 200; i++) await new Promise(r => setTimeout(r, 10));
     assert.equal(button.disabled, false);
+    assert.deepEqual(queued, mode === 'queued' ? ['/bedankt/'] : []);
     assert.deepEqual(redirects, ['invalid', 'spam'].includes(mode) ? [] : ['/bedankt/']);
     assert.equal(calls.length, ['accepted', 'blocked', 'throws'].includes(mode) ? 1 : 0);
     if (calls.length) {
