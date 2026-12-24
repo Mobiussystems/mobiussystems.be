@@ -25,6 +25,7 @@ export const UI = {
     sluiten: 'Sluiten',
     nav: { werk: 'Werk', diensten: 'Prijzen', werkwijze: 'Werkwijze', over: 'Over' },
     cta: 'Offerte aanvragen',
+    offerteInfo: 'Vrijblijvend. Ik antwoord binnen 24 uur.',
     inHetKort: 'In het kort',
     figuur: {
       stappen: ['Idee', 'Voorstel', 'Ontwerp', 'Bouw', 'Live', 'Onderhoud'],
@@ -74,6 +75,7 @@ export const UI = {
     sluiten: 'Fermer',
     nav: { werk: 'Réalisations', diensten: 'Tarifs', werkwijze: 'Méthode', over: 'À propos' },
     cta: 'Demander un devis',
+    offerteInfo: 'Sans engagement. Je vous réponds sous 24 h.',
     inHetKort: 'En bref',
     figuur: {
       stappen: ['Idée', 'Proposition', 'Design', 'Développement', 'En ligne', 'Maintenance'],
@@ -123,6 +125,7 @@ export const UI = {
     sluiten: 'Close',
     nav: { werk: 'Work', diensten: 'Pricing', werkwijze: 'Process', over: 'About' },
     cta: 'Request a quote',
+    offerteInfo: 'No obligation. I’ll reply within 24 hours.',
     inHetKort: 'At a glance',
     figuur: {
       stappen: ['Idea', 'Proposal', 'Design', 'Build', 'Launch', 'Upkeep'],
