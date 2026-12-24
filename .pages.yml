@@ -531,6 +531,129 @@ content:
               - { name: nl, label: "NL", type: text }
               - { name: fr, label: "FR", type: text }
               - { name: en, label: "EN", type: text }
+  - name: webapps
+    label: "Webapps op maat"
+    type: file
+    path: content/webapps.json
+    format: json
+    fields:
+      - name: link
+        label: "Link op homepage"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: seo
+        label: "SEO-titel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: description
+        label: "Metabeschrijving"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: label
+        label: "Label"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: titel
+        label: "Paginatitel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: intro
+        label: "Introductie"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: prijzen
+        label: "Prijsknop"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: caseTitel
+        label: "Projecttitel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: caseTekst
+        label: "Projectbeschrijving"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: kosten
+        label: "Prijstitel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: vragen
+        label: "Titel vragen"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: contactTitel
+        label: "Contacttitel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: contactIntro
+        label: "Contactintro"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: voorbeeld
+        label: "Voorbeeld in formulier"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: faq
+        label: "Veelgestelde vragen"
+        type: object
+        list: true
+        fields:
+          - name: vraag
+            label: "Vraag"
+            type: object
+            fields:
+              - { name: nl, label: "NL", type: text }
+              - { name: fr, label: "FR", type: text }
+              - { name: en, label: "EN", type: text }
+          - name: antwoord
+            label: "Antwoord"
+            type: object
+            fields:
+              - { name: nl, label: "NL", type: text }
+              - { name: fr, label: "FR", type: text }
+              - { name: en, label: "EN", type: text }
   - name: werkwijze
     label: "Werkwijze"
     type: file
