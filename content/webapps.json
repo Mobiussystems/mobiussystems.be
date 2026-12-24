@@ -1,0 +1,122 @@
+{
+  "link": {
+    "nl": "Webapp laten maken",
+    "fr": "Créer une application web",
+    "en": "Build a custom web app"
+  },
+  "seo": {
+    "nl": "Webapp laten maken in Dendermonde | Mobius Systems",
+    "fr": "Application web sur mesure à Termonde | Mobius Systems",
+    "en": "Custom web app development in Dendermonde | Mobius Systems"
+  },
+  "description": {
+    "nl": "Een reservatiesysteem, klantenportaal of bestelapp laten maken? Bekijk de webapp voor een vereniging uit Aalst, vergelijk richtprijzen en vraag een offerte.",
+    "fr": "Réservations, portail client ou commandes en ligne ? Découvrez une réalisation pour une association à Alost, comparez les tarifs et demandez un devis.",
+    "en": "Need a booking system, customer portal or ordering app? See how an association in Aalst handles orders, compare starting prices and request a quote."
+  },
+  "label": {
+    "nl": "Webapps op maat · Dendermonde",
+    "fr": "Applications web · Termonde",
+    "en": "Custom web apps · Dendermonde"
+  },
+  "titel": {
+    "nl": "Een webapp die je dubbel werk bespaart",
+    "fr": "Une application web pour éviter les doubles saisies",
+    "en": "A web app that cuts out duplicate work"
+  },
+  "intro": {
+    "nl": "Neem je bestellingen uit mails over in Excel? Of bel je klanten telkens terug om een afspraak te bevestigen? Ik ben Aiko uit Grembergen. Ik bouw webapps waarmee je klanten zelf gegevens invullen en je team meteen verder kan.",
+    "fr": "Vous recopiez les commandes reçues par e-mail dans Excel ? Vous rappelez chaque client pour confirmer un rendez-vous ? Je suis Aiko, à Grembergen. Je crée des applications où vos clients saisissent les informations et votre équipe peut les utiliser directement.",
+    "en": "Copying orders from emails into Excel? Calling every customer back to confirm a booking? I’m Aiko, based in Grembergen. I build web apps that let customers enter the details your team needs to get started."
+  },
+  "prijzen": {
+    "nl": "Bekijk richtprijzen",
+    "fr": "Voir les tarifs",
+    "en": "See starting prices"
+  },
+  "caseTitel": {
+    "nl": "Eén scan aan de afhaalbalie",
+    "fr": "Un seul scan au retrait",
+    "en": "One scan at the collection desk"
+  },
+  "caseTekst": {
+    "nl": "Bij het spaghettifestijn in Aalst moet een vrijwilliger snel twee dingen weten. Welke gerechten geef ik mee? En is alles betaald? De bestelapp brengt die informatie samen op het scherm van de vrijwilliger.",
+    "fr": "Lors du repas spaghetti à Alost, les bénévoles ont deux questions au moment du retrait. Quels plats faut-il remettre ? La commande est-elle payée ? Mon application affiche les deux réponses sur le même écran.",
+    "en": "At a spaghetti fundraiser in Aalst, volunteers need two answers at pickup. Which dishes should they hand over? Has the customer paid? The ordering app shows both answers on one screen."
+  },
+  "kosten": {
+    "nl": "Wat kost een webapp op maat?",
+    "fr": "Combien coûte une application web ?",
+    "en": "How much does a custom web app cost?"
+  },
+  "vragen": {
+    "nl": "Van idee tot eerste versie",
+    "fr": "De l’idée à la première version",
+    "en": "From idea to first release"
+  },
+  "contactTitel": {
+    "nl": "Welke taak kost je de meeste tijd?",
+    "fr": "Quelle tâche vous prend le plus de temps ?",
+    "en": "Which task takes up most of your time?"
+  },
+  "contactIntro": {
+    "nl": "Vertel me wie de taak uitvoert, wat je nu gebruikt en waar je vastloopt. Een paar zinnen volstaan. Binnen 24 uur krijg je een eerste reactie van mij, vrijblijvend.",
+    "fr": "Dites-moi qui effectue la tâche, quels outils vous utilisez et où ça bloque. Quelques phrases suffisent. Je vous réponds sous 24 heures, sans engagement.",
+    "en": "Tell me who does the work, what tools you use and where things slow down. A few sentences are enough. I’ll reply within 24 hours, with no obligation."
+  },
+  "voorbeeld": {
+    "nl": "Bijvoorbeeld, we noteren reservaties in Excel en willen voorkomen dat twee mensen hetzelfde tijdslot boeken.",
+    "fr": "Nous suivons les réservations dans Excel et voulons éviter que deux clients réservent le même créneau.",
+    "en": "We manage bookings in Excel and want to prevent two people booking the same time slot."
+  },
+  "faq": [
+    {
+      "vraag": {
+        "nl": "Heb ik een website of een webapp nodig?",
+        "fr": "Site ou application web ?",
+        "en": "Do I need a website or a web app?"
+      },
+      "antwoord": {
+        "nl": "Wil je vooral je diensten tonen en aanvragen ontvangen? Dan volstaat vaak een website. Moeten klanten zelf een vrij tijdslot kiezen en moet dat meteen uit de agenda verdwijnen? Dan is een webapp zinvol.",
+        "fr": "Un site suffit souvent pour présenter vos services et recevoir des demandes. Si vos clients doivent réserver un créneau qui disparaît aussitôt des disponibilités, une application peut être utile.",
+        "en": "A website often covers service information and enquiries. If customers need to book a time slot and have it disappear from the available options immediately, consider a web app."
+      }
+    },
+    {
+      "vraag": {
+        "nl": "Kan ik met één functie beginnen?",
+        "fr": "Puis-je commencer par une seule fonction ?",
+        "en": "Can we start with one feature?"
+      },
+      "antwoord": {
+        "nl": "Ja. Voor een hersteldienst kan de eerste versie bijvoorbeeld werkbonnen registreren en tonen welke nog openstaan. Een klantenportaal of automatische meldingen kunnen later volgen. We spreken vooraf af wat in de eerste versie zit.",
+        "fr": "Oui. Pour un atelier, la première version peut enregistrer les demandes de réparation et afficher les dossiers ouverts. Le portail client ou les notifications peuvent suivre plus tard. Nous précisons ensemble le contenu de la première version.",
+        "en": "Yes. A repair shop could start by logging jobs and showing which ones are open. A customer portal or automated updates can follow later. We agree on what the first version includes before work starts."
+      }
+    },
+    {
+      "vraag": {
+        "nl": "Kan je mijn bestaande software koppelen?",
+        "fr": "Pouvez-vous connecter mes outils actuels ?",
+        "en": "Can it connect to tools I already use?"
+      },
+      "antwoord": {
+        "nl": "Geef de naam van je software en vertel welke gegevens je wil uitwisselen. Ik kijk of een koppeling of een import mogelijk is en welke kosten de leverancier aanrekent.",
+        "fr": "Indiquez le nom du logiciel et les données à échanger. Je vérifie les possibilités de connexion ou d’importation et les éventuels frais du fournisseur.",
+        "en": "Tell me the software name and which data you want to exchange. I’ll check whether a direct connection or an import is possible and what the provider charges."
+      }
+    },
+    {
+      "vraag": {
+        "nl": "Welke kosten komen er nog bij?",
+        "fr": "Quels autres frais prévoir ?",
+        "en": "What other costs should I budget for?"
+      },
+      "antwoord": {
+        "nl": "Hosting krijgt een aparte prijs op je offerte. Afhankelijk van je toepassing kunnen er ook kosten zijn voor onderhoud, e-mail of online betalingen. Ik bespreek die met je vóór de start.",
+        "fr": "L’hébergement fait l’objet d’un poste distinct dans le devis. La maintenance, les e-mails et les paiements en ligne peuvent aussi entraîner des frais. Nous en discutons avant le début du projet.",
+        "en": "Hosting is quoted separately. Maintenance, email delivery and payment processing may also carry fees. We’ll discuss them before work starts."
+      }
+    }
+  ]
+}
