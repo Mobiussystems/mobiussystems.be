@@ -66,7 +66,7 @@ export function layout(ctx, { pageKey, title, description, body, jsonLd, noindex
   const canonical = path ? site.url + path : null;
 
   const alternates = pageKey
-    ? LANGS.map((l) => `<link rel="alternate" hreflang="${LOCALE[l]}" href="${site.url}${ROUTES[l][pageKey]}">`).join('\n  ') +
+    ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${ROUTES[l][pageKey]}">`).join('\n  ') +
       `\n  <link rel="alternate" hreflang="x-default" href="${site.url}${ROUTES.nl[pageKey]}">`
     : '';
 
@@ -293,6 +293,7 @@ export function homePage(ctx) {
       <a class="btn btn-primary btn-lg" href="#contact">${esc(t(hero.knopPrimair, lang))}${arrow}</a>
       <a class="btn btn-secondary btn-lg" href="#diensten">${esc(t(hero.knopSecundair, lang))}</a>
     </div>
+    <p class="quote-note">${check}${esc(ui.offerteInfo)}</p>
   </div>
   ${heroFigure(lang)}
 </section>
