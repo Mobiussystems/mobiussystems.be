@@ -77,8 +77,10 @@ export function layout(ctx, { pageKey, title, description, body, jsonLd, noindex
   }).join('<span aria-hidden="true">/</span>');
 
   const home = routes.home;
+  const local = pageKey === 'webdesign';
+  const contactHref = local ? '#contact' : home + '#contact';
   const navItems = ['diensten', 'werk', 'werkwijze', 'over']
-    .map((k) => `<li><a href="${home}#${k}">${esc(ui.nav[k])}</a></li>`)
+    .map((k) => `<li><a href="${local && k === 'diensten' ? '' : home}#${k}">${esc(ui.nav[k])}</a></li>`)
     .join('');
 
   const ld = jsonLd ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
@@ -121,11 +123,11 @@ export function layout(ctx, { pageKey, title, description, body, jsonLd, noindex
     <a class="brand" href="${home}" aria-label="${esc(ui.naarBoven)}">${logoMark()}<span class="brand-name">${esc(s.bedrijfsnaam)}</span></a>
     <nav class="nav" id="hoofdmenu" aria-label="${esc(ui.hoofdmenu)}" data-nav>
       <ul class="nav-list">${navItems}</ul>
-      <a class="btn btn-primary nav-cta" href="${home}#contact">${esc(ui.cta)}</a>
+      <a class="btn btn-primary nav-cta" href="${contactHref}">${esc(ui.cta)}</a>
     </nav>
     <div class="header-actions">
       <nav class="lang-switch" aria-label="${esc(ui.taalKiezen)}">${langLinks}</nav>
-      <a class="btn btn-primary btn-sm header-cta" href="${home}#contact">${esc(ui.cta)}</a>
+      <a class="btn btn-primary btn-sm header-cta" href="${contactHref}">${esc(ui.cta)}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hoofdmenu" data-menu-toggle data-label-open="${esc(ui.menu)}" data-label-close="${esc(ui.sluiten)}"><span data-menu-label>${esc(ui.menu)}</span>${menuIcon}</button>
     </div>
   </div>
@@ -281,7 +283,7 @@ export function homePage(ctx) {
   const hero = c.hero;
   const werk = c.werk;
   const cases = (werk.cases || []).filter((x) => x && x.zichtbaar !== false);
-  const telHref = 'tel:' + s.telefoon.replace(/[^+\d]/g, '');
+
 
   const body = `
 <section class="hero wrap" aria-labelledby="hero-titel">
@@ -326,6 +328,7 @@ export function homePage(ctx) {
           if (!amount) return `<li><strong>${esc(name)}</strong> ${esc(details)}</li>`;
           return `<li><strong class="package">${esc(name)} <span>${esc(amount[0])}</span></strong> ${esc(details.slice(amount[0].length).trim())}</li>`;
         }).join('')}</ul>
+        ${d.icoon === 'website' ? `<a class="web-link" href="${r.webdesign}">${esc(t(c.webdesign.link, lang))}${arrow}</a>` : ''}
         <p class="service-price">${esc(t(d.prijs, lang))}</p>
         <a class="btn btn-primary btn-sm" data-service="${esc(t(d.titel, lang))}" href="#contact">${esc(ui.cta)}${arrow}</a>
       </div>`
@@ -386,21 +389,7 @@ export function homePage(ctx) {
   </div>
 </section>
 
-<section class="contact" id="contact" aria-labelledby="contact-titel">
-  <div class="section wrap contact-inner">
-    <div class="contact-text">
-      <p class="eyebrow eyebrow-inverse">${esc(t(c.contact.label, lang))}</p>
-      <h2 id="contact-titel">${esc(t(c.contact.titel, lang))}</h2>
-      <p class="contact-intro">${esc(t(c.contact.intro, lang))}</p>
-      <dl class="contact-list">
-        <div><dt>${esc(ui.contact.email)}</dt><dd><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></dd></div>
-        <div><dt>${esc(ui.contact.telefoon)}</dt><dd><a href="${telHref}">${esc(s.telefoon)}</a></dd></div>
-        <div><dt>${esc(ui.contact.adres)}</dt><dd>${esc(s.straat)}, ${esc(s.postcode)} ${esc(s.gemeente)}</dd></div>
-      </dl>
-    </div>
-    ${contactForm(ctx)}
-  </div>
-</section>`;
+${contactSection(ctx)}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -434,7 +423,28 @@ export function homePage(ctx) {
   });
 }
 
-function contactForm(ctx) {
+function contactSection(ctx, selected = null, packages = []) {
+  const { lang, c, settings: s } = ctx;
+  const ui = UI[lang];
+  const telHref = 'tel:' + s.telefoon.replace(/[^+\d]/g, '');
+  return `<section class="contact" id="contact" aria-labelledby="contact-titel">
+  <div class="section wrap contact-inner">
+    <div class="contact-text">
+      <p class="eyebrow eyebrow-inverse">${esc(t(c.contact.label, lang))}</p>
+      <h2 id="contact-titel">${esc(t(c.contact.titel, lang))}</h2>
+      <p class="contact-intro">${esc(t(c.contact.intro, lang))}</p>
+      <dl class="contact-list">
+        <div><dt>${esc(ui.contact.email)}</dt><dd><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></dd></div>
+        <div><dt>${esc(ui.contact.telefoon)}</dt><dd><a href="${telHref}">${esc(s.telefoon)}</a></dd></div>
+        <div><dt>${esc(ui.contact.adres)}</dt><dd>${esc(s.straat)}, ${esc(s.postcode)} ${esc(s.gemeente)}</dd></div>
+      </dl>
+    </div>
+    ${contactForm(ctx, selected, packages)}
+  </div>
+</section>`;
+}
+
+function contactForm(ctx, selected, packages) {
   const { lang } = ctx;
   const f = UI[lang].form;
   const s = ctx.settings;
@@ -460,7 +470,8 @@ function contactForm(ctx) {
         <label for="c-dienst">${esc(f.dienst)}</label>
         <select id="c-dienst" name="dienst">
           <option value="">${esc(f.keuze)}</option>
-          ${(ctx.c.diensten.items || []).map((d) => `<option value="${esc(t(d.titel, lang))}">${esc(t(d.titel, lang))}</option>`).join('')}
+          ${(ctx.c.diensten.items || []).map((d) => `<option value="${esc(t(d.titel, lang))}"${d === selected ? ' selected' : ''}>${esc(t(d.titel, lang))}</option>`).join('')}
+          ${packages.map(label => `<option value="${esc(label)}">${esc(label)}</option>`).join('')}
         </select>
       </div>
       <div class="field">
@@ -510,4 +521,102 @@ export function messagePage(ctx, pageKey, { titel, tekst, mail = false, noindex 
   </div>
 </div>`;
   return layout(ctx, { pageKey, title: `${titel} — ${s.bedrijfsnaam}`, description: titel, body, noindex });
+}
+
+// Fictief ontwerp, los van de klantencases.
+function gardenPreview(lang, caption) {
+  const name = 'Dendertuin';
+  const [line, action] = {
+    nl: ['Een tuin om in te leven.', 'Bekijk de tuinen'],
+    fr: ['Un jardin à vivre.', 'Voir les jardins'],
+    en: ['A garden to live in.', 'Explore gardens']
+  }[lang];
+  return `<figure class="garden">
+    <div class="browser" aria-hidden="true">
+      <div class="browser-bar"><span></span><span></span><span></span></div>
+      <div class="garden-art">
+        <svg viewBox="0 0 540 338" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="540" height="338" fill="#faf6e9"/>
+          <circle cx="412" cy="127" r="67" fill="#f3bd76"/>
+          <path fill="#d2d7a4" d="M0 308Q167 247 279 230T540 135V338H0Z"/>
+          <path fill="#93ad81" d="M153 338Q349 192 540 203V338Z"/>
+          <path fill="#587c5b" d="M264 338Q410 246 540 255V338Z"/>
+          <path fill="#f8e0b2" d="M260 338Q433 261 389 254T423 231Q382 244 409 247T365 338Z"/>
+          <g fill="#204d3d">
+            <ellipse cx="474" cy="147" rx="29" ry="110"/>
+            <ellipse cx="520" cy="185" rx="20" ry="91"/>
+            <ellipse cx="334" cy="177" rx="24" ry="77"/>
+          </g>
+          <path stroke="#b6c695" stroke-width="2" d="M474 271V77m0 117 17-44m-17 13-16-35m62 152V130m-186 133V133m0 76-13-34m13 13 12-29"/>
+          <path fill="#173f32" d="M0 301Q94 267 249 338H0ZM379 338Q476 278 540 281V338Z"/>
+        </svg>
+        <div><b>✳ ${name}</b><p>${line}</p><span>${action} →</span></div>
+      </div>
+    </div>
+    <figcaption>${caption}</figcaption>
+  </figure>`;
+}
+
+export function webdesignPage(ctx) {
+  const { lang, c, site, settings } = ctx;
+  const ui = UI[lang];
+  const r = ROUTES[lang];
+  const page = c.webdesign;
+  const copy = field => esc(t(field, lang));
+  const service = c.diensten.items.find(item => item.icoon === 'website');
+  const packages = (service?.punten || []).map(point =>
+    t(service.titel, lang) + ' · ' + t(point, lang).split(' · ')[0]
+  );
+  const cards = (service?.punten || []).map((point, index) => {
+    const [name, ...tail] = t(point, lang).split(' · ');
+    const details = tail.join(' · ');
+    const amount = details.match(/^(?:€\s*[\d.,]+|\d[\d., \u202f]*\s*€)(?=\s)/u)?.[0];
+    const advice = page[name.trim().toLowerCase()];
+    return `<article class="service">
+      <h3>${esc(name)}</h3>
+      ${amount ? `<p class="web-amount">${esc(amount)}</p>` : ''}
+      ${advice ? `<p>${copy(advice)}</p>` : ''}
+      <p class="web-detail">${esc(amount ? details.slice(amount.length).trim().replace(/^./u, x => x.toUpperCase()) : details)}</p>
+      <a class="btn btn-secondary" href="#contact" data-service="${esc(packages[index])}">${esc(ui.cta)}${arrow}</a>
+    </article>`;
+  }).join('');
+  const body = `
+<section class="hero wrap web-hero">
+  <div class="hero-text">
+    <p class="eyebrow">${copy(page.label)}</p>
+    <h1>${copy(page.titel)}</h1>
+    <p class="lead">${copy(page.intro)}</p>
+    <div class="button-row">
+      <a class="btn btn-primary btn-lg" href="#contact">${esc(ui.cta)}${arrow}</a>
+      <a class="btn btn-secondary btn-lg" href="#diensten">${copy(page.prijzen)}</a>
+    </div>
+    <p class="quote-note">${check}${esc(ui.offerteInfo)}</p>
+  </div>
+  ${gardenPreview(lang, copy(page.voorbeeld))}
+</section>
+<section class="section-tint" id="diensten">
+  <div class="wrap section">
+    ${sectionHead(lang, 1, { label: c.diensten.label, titel: page.keuze, intro: c.diensten.intro }, 'diensten')}
+    ${service ? `<p class="web-included">${copy(service.tekst)}</p>
+    <div class="services web-plans">${cards}</div>
+    <p class="web-cost">${copy(service.prijs)}</p>` : `<a href="${r.home}#diensten">${copy(page.prijzen)}</a>`}
+  </div>
+</section>
+<section class="section wrap web-faq">
+  ${sectionHead(lang, 2, { label: page.label, titel: page.vragen }, 'vragen')}
+  <div>
+    ${(page.faq || []).map(item => `<details><summary>${copy(item.vraag)}</summary><p>${copy(item.antwoord)}</p></details>`).join('')}
+    <a class="web-link" href="${r.home}#werk">${copy(c.werk.titel)}${arrow}</a>
+  </div>
+</section>
+${contactSection(ctx, service, packages)}`;
+  return layout(ctx, {
+    pageKey: 'webdesign', title: t(page.seo, lang), description: t(page.description, lang), body,
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'Service',
+      name: t(page.link, lang), url: site.url + r.webdesign,
+      provider: { '@type': 'Organization', name: settings.bedrijfsnaam, url: site.url + r.home },
+      areaServed: { '@type': 'City', name: 'Dendermonde' }
+    }
+  });
 }
