@@ -10,9 +10,9 @@
     "en": "A website built around your business."
   },
   "intro": {
-    "nl": "Ik ben Aiko. Ik bouw websites en webapps voor zelfstandigen, kmo’s en verenigingen. Wil je dat klanten een offerte aanvragen, een afspraak boeken of online bestellen? Ik help je kiezen wat je nodig hebt.",
-    "fr": "Je suis Aiko. Je crée des sites et des applications web pour indépendants, PME et associations. Demandes de devis, réservations ou commandes en ligne, je vous aide à choisir les fonctions utiles à votre activité.",
-    "en": "I’m Aiko. I build websites and web apps for small businesses, freelancers and clubs. Tell me what you want customers to do, from requesting a quote to booking a visit or placing an order online."
+    "nl": "Ik ben Aiko. Ik bouw websites en webapps voor zelfstandigen, kmo’s en verenigingen. Laat je klanten online een offerte vragen, een afspraak boeken of bestellen.",
+    "fr": "Je suis Aiko. Je crée des sites et applications web pour les indépendants, PME et associations. Vos clients peuvent demander un devis, réserver ou commander en ligne.",
+    "en": "I’m Aiko. I build websites and web apps for small businesses, freelancers and clubs. Let customers request a quote, book an appointment or place an order online."
   },
   "knopPrimair": {
     "nl": "Vraag een offerte aan",
@@ -20,9 +20,9 @@
     "en": "Request a quote"
   },
   "knopSecundair": {
-    "nl": "Bekijk de prijzen",
-    "fr": "Voir les tarifs",
-    "en": "See pricing"
+    "nl": "Websites vanaf € 595 excl. btw",
+    "fr": "Sites dès 595 € HTVA",
+    "en": "Sites from €595 excl. VAT"
   },
   "kerngegevens": [
     {
