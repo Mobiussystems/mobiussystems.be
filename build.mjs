@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { LANGS, ROUTES, UI } from './src/i18n.mjs';
-import { homePage, legalPage, messagePage } from './src/templates.mjs';
+import { webdesignPage, homePage, legalPage, messagePage } from './src/templates.mjs';
 import { markdown, parseFrontmatter } from './src/markdown.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -169,6 +169,7 @@ async function build() {
   const started = Date.now();
   const content = {
     settings: await readJson('instellingen.json'),
+    webdesign: await readJson('webdesign.json'),
     hero: await readJson('hero.json'),
     werk: await readJson('werk.json'),
     diensten: await readJson('diensten.json'),
@@ -206,6 +207,7 @@ async function build() {
 
     const typo = lang === 'fr' ? frenchSpacing : (h) => h;
     await write(r.home, typo(homePage(ctx)));
+    await write(r.webdesign, typo(webdesignPage(ctx)));
     await write(r.privacy, typo(legalPage(ctx, 'privacy', await readDoc(`juridisch/privacy.${lang}.md`))));
     await write(r.voorwaarden, typo(legalPage(ctx, 'voorwaarden', await readDoc(`juridisch/voorwaarden.${lang}.md`))));
     await write(r.bedankt, typo(messagePage(ctx, 'bedankt', { ...ui.bedankt })));
@@ -218,7 +220,7 @@ async function build() {
 
   // sitemap en robots
   const urls = [];
-  for (const key of ['home', 'privacy', 'voorwaarden']) {
+  for (const key of ['home', 'webdesign', 'privacy', 'voorwaarden']) {
     for (const lang of LANGS) {
       const alts = LANGS.map(
         (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${ROUTES[l][key]}"/>`
