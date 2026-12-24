@@ -1,0 +1,117 @@
+{
+  "link": {
+    "nl": "Website laten maken in Dendermonde",
+    "fr": "Création de sites à Termonde",
+    "en": "Websites in Dendermonde"
+  },
+  "seo": {
+    "nl": "Website laten maken in Dendermonde | Mobius Systems",
+    "fr": "Créer votre site internet à Termonde | Mobius Systems",
+    "en": "Custom websites in Dendermonde | Mobius Systems"
+  },
+  "description": {
+    "nl": "Vergelijk drie websitepakketten voor je zaak in Dendermonde. Ontwerp op maat, contactformulier en basis-SEO inbegrepen. Vraag Aiko vrijblijvend een offerte.",
+    "fr": "Comparez trois formules de création de sites à Termonde. Design sur mesure, formulaire de contact et référencement de base inclus. Demandez un devis à Aiko.",
+    "en": "Compare three website packages for your business in Dendermonde. Custom design, contact form and basic SEO included. Ask Aiko for a no-obligation quote."
+  },
+  "label": {
+    "nl": "Mobius Systems · Grembergen",
+    "fr": "Mobius Systems · Grembergen",
+    "en": "Mobius Systems · Grembergen"
+  },
+  "titel": {
+    "nl": "Een website laten maken in Dendermonde?",
+    "fr": "Un site web pour votre activité à Termonde ?",
+    "en": "Need a website in Dendermonde?"
+  },
+  "intro": {
+    "nl": "Ik ben Aiko uit Grembergen. Ik ontwerp en bouw je website zodat klanten meteen zien wat je doet, waar je werkt en hoe ze je kunnen bereiken. Je bespreekt alles rechtstreeks met mij.",
+    "fr": "Je suis Aiko, basé à Grembergen. Je conçois et réalise votre site pour que vos clients voient tout de suite ce que vous faites, où vous travaillez et comment vous joindre. Vous échangez directement avec moi.",
+    "en": "I’m Aiko, based in Grembergen. I design and build your site so customers can quickly see what you offer, where you work and how to get in touch. You work directly with me."
+  },
+  "prijzen": {
+    "nl": "Vergelijk de prijzen",
+    "fr": "Comparer les tarifs",
+    "en": "Compare prices"
+  },
+  "voorbeeld": {
+    "nl": "Ontwerpvoorbeeld · Fictieve tuinzaak",
+    "fr": "Maquette · Entreprise fictive",
+    "en": "Design concept · Fictional business"
+  },
+  "keuze": {
+    "nl": "Welk pakket past bij je zaak?",
+    "fr": "Quelle formule choisir ?",
+    "en": "Which package fits your business?"
+  },
+  "starter": {
+    "nl": "Je wil op één plek je diensten, werkgebied en telefoonnummer tonen. Handig als klanten je vooral bellen voor een afspraak.",
+    "fr": "Vous souhaitez présenter vos services, votre zone d’activité et votre numéro sur une page. Idéal si vos clients prennent rendez-vous par téléphone.",
+    "en": "Put your services, service area and phone number on one page. A good fit if customers usually call to book."
+  },
+  "business": {
+    "nl": "Je wil voor elke dienst een eigen pagina en zelf foto’s vervangen. Denk aan een tuinaannemer met aparte pagina’s voor aanleg en onderhoud.",
+    "fr": "Vous voulez une page par service et souhaitez changer vos photos vous-même. Un jardinier peut ainsi séparer la création de jardins de leur entretien.",
+    "en": "Give each service its own page and update photos yourself. A landscaper could separate garden design from regular maintenance."
+  },
+  "professional": {
+    "nl": "Je wil projecten tonen en gerichte aanvragen krijgen. Een verbouwer kan bijvoorbeeld al bij de aanvraag vragen naar het type woning en de gewenste werken.",
+    "fr": "Vous voulez présenter vos réalisations et recevoir des demandes précises. Une entreprise de rénovation peut demander le type de logement et les travaux souhaités.",
+    "en": "Show your projects and collect specific enquiries. A renovation company could ask about the property and the work required."
+  },
+  "vragen": {
+    "nl": "Voor je een offerte vraagt",
+    "fr": "Avant de demander un devis",
+    "en": "Before you request a quote"
+  },
+  "faq": [
+    {
+      "vraag": {
+        "nl": "Wat betaal ik na de oplevering?",
+        "fr": "Quels frais restent après la mise en ligne ?",
+        "en": "What do I pay after launch?"
+      },
+      "antwoord": {
+        "nl": "De website betaal je eenmalig. Hosting en je domeinnaam komen daar apart bij. Ik vermeld de eenmalige en terugkerende kosten afzonderlijk in je offerte.",
+        "fr": "Vous payez la création du site une seule fois. L’hébergement et le nom de domaine sont facturés séparément. Le devis distingue les frais ponctuels des frais récurrents.",
+        "en": "The build is a one-off fee. Hosting and your domain are separate. I’ll itemise one-off and recurring costs in your quote."
+      }
+    },
+    {
+      "vraag": {
+        "nl": "Hoe snel kan mijn website online staan?",
+        "fr": "Quand mon site sera-t-il en ligne ?",
+        "en": "When can my site go live?"
+      },
+      "antwoord": {
+        "nl": "Dat hangt af van het aantal pagina’s, de functies en wanneer je teksten en foto’s klaar zijn. Vermeld je openingsdatum of deadline bij je aanvraag. Ik geef je een planning vóór je beslist.",
+        "fr": "Le délai dépend du nombre de pages, des fonctions et de la disponibilité de vos textes et photos. Précisez votre échéance dans votre demande. Je vous propose un calendrier avant tout engagement.",
+        "en": "Timing depends on the number of pages, the features and when your copy and photos are ready. Share your deadline and I’ll propose a schedule before you commit."
+      }
+    },
+    {
+      "vraag": {
+        "nl": "Kan ik ook online bestellingen laten betalen?",
+        "fr": "Puis-je accepter des paiements en ligne ?",
+        "en": "Can customers order and pay online?"
+      },
+      "antwoord": {
+        "nl": "Ja. Voor een vereniging in Aalst bouwde ik een bestelapp met online betaling en een QR-code voor de afhaling. Zo’n toepassing krijgt een aparte offerte en zit niet in de websitepakketten.",
+        "fr": "Oui. Pour une association à Alost, j’ai créé une application de commande avec paiement en ligne et code QR pour le retrait. Ce type de projet fait l’objet d’un devis séparé.",
+        "en": "Yes. I built an ordering app for an association in Aalst with online payments and QR codes for collection. This is quoted separately from the website packages."
+      }
+    },
+    {
+      "vraag": {
+        "nl": "Kan je mijn bestaande website vernieuwen?",
+        "fr": "Pouvez-vous moderniser mon site actuel ?",
+        "en": "Can you redesign an existing site?"
+      },
+      "antwoord": {
+        "nl": "Stuur je huidige webadres mee en vertel wat je wil behouden. Ik bekijk welke pagina’s, teksten en foto’s bruikbaar zijn en hoe bezoekers makkelijker contact kunnen opnemen.",
+        "fr": "Indiquez votre adresse web et ce que vous souhaitez conserver. J’examine les pages, textes et photos à réutiliser et les moyens de faciliter la prise de contact.",
+        "en": "Send your current web address and tell me what you want to keep. I’ll review which pages, photos and text to reuse and how to make it easier for visitors to contact you."
+      }
+    }
+  ]
+}
