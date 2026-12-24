@@ -225,6 +225,55 @@ function heroFigure(lang) {
     </figure>`;
 }
 
+const ladleCopy = {
+  nl: {
+    link: 'Bekijk de aparte tarieven voor Ladle',
+    choice: 'Jullie vereniging kiest één formule',
+    flat: '€ 50', event: 'per evenement', or: 'of', unit: '€ 0,20', transaction: 'per online transactie',
+    example: 'Bij 100 transacties betaal je € 20. Bij 250 kosten beide formules evenveel. Vanaf 251 is het vaste tarief voordeliger.',
+    note: 'Inclusief btw. Stripe rekent apart kosten aan voor online betalingen.',
+    calculate: 'Bereken jullie kosten',
+    intro: 'Organiseer je een eetfestijn, fuif of verkoopactie? Met Ladle kunnen bezoekers meteen online bestellen en betalen. Je hoeft geen eigen platform te laten bouwen.'
+  },
+  fr: {
+    link: 'Voir les tarifs spécifiques de Ladle',
+    choice: 'Votre association choisit une formule',
+    flat: '50 €', event: 'par événement', or: 'ou', unit: '0,20 €', transaction: 'par transaction en ligne',
+    example: 'Pour 100 transactions, vous payez 20 €. À 250, les deux formules coûtent autant. Dès 251, le forfait est plus avantageux.',
+    note: 'TVA comprise. Les frais de paiement en ligne de Stripe sont facturés séparément.',
+    calculate: 'Calculer le coût (en néerlandais)',
+    intro: 'Vous organisez un repas, une soirée ou une vente de soutien ? Avec Ladle, les participants commandent et paient en ligne sans que vous ayez à faire développer une plateforme.'
+  },
+  en: {
+    link: 'See separate pricing for Ladle',
+    choice: 'Your club chooses one plan',
+    flat: '€50', event: 'per event', or: 'or', unit: '€0.20', transaction: 'per online transaction',
+    example: 'With 100 transactions you pay €20. At 250 both plans cost the same. From 251 onwards the flat fee costs less.',
+    note: 'VAT included. Stripe charges separately for online payments.',
+    calculate: 'Calculate your costs (in Dutch)',
+    intro: 'Planning a dinner, party or fundraiser? With Ladle, guests can order and pay online without your club having to commission a custom platform.'
+  }
+};
+
+function isLadle(item) {
+  return item?.zichtbaar !== false && item?.knoppen?.some(k => /^https:\/\/ladle\.mobiussystems\.be\/?$/.test(k?.url));
+}
+
+function ladleRates(lang) {
+  const l = ladleCopy[lang];
+  return `<div class="ladle-rates">
+    <strong>${l.choice}</strong>
+    <div class="ladle-choice">
+      <span><b>${l.flat}</b> ${l.event}</span>
+      <em>${l.or}</em>
+      <span><b>${l.unit}</b> ${l.transaction}</span>
+    </div>
+    <p>${l.example}</p>
+    <small>${l.note}</small>
+    <a class="web-link" href="https://ladle.mobiussystems.be/#kosten">${l.calculate}${arrow}</a>
+  </div>`;
+}
+
 function caseArticle(ctx, c, index) {
   const { lang } = ctx;
   const ui = UI[lang];
@@ -259,7 +308,7 @@ function caseArticle(ctx, c, index) {
     media = `<div class="case-media case-media-screens"><ul class="screens" aria-label="${esc(ui.schermen)}">${items}</ul></div>`;
   }
 
-  return `<article class="case${media ? '' : ' case-no-media'}">
+  return `<article${isLadle(c) ? ' id="ladle"' : ''} class="case${media ? '' : ' case-no-media'}">
     <div class="case-text">
       <p class="eyebrow">${esc(ui.caseLabel)} ${pad(index + 1)} · ${esc(t(c.categorie, lang))}</p>
       <div class="case-head">
@@ -269,6 +318,7 @@ function caseArticle(ctx, c, index) {
       ${t(c.beschrijving, lang) ? `<p class="case-desc">${esc(t(c.beschrijving, lang))}</p>` : ''}
       ${(c.punten || []).length ? `<ul class="checklist">${c.punten.map((p) => `<li>${check}<span>${esc(t(p, lang))}</span></li>`).join('')}</ul>` : ''}
       ${facts.length ? `<dl class="facts">${facts.join('')}</dl>` : ''}
+      ${isLadle(c) ? ladleRates(lang) : ''}
       ${knoppen ? `<p class="case-actions">${knoppen}</p>` : ''}
     </div>
     ${media}
@@ -330,6 +380,7 @@ export function homePage(ctx) {
         }).join('')}</ul>
         ${d.icoon === 'website' ? `<a class="web-link" href="${r.webdesign}">${esc(t(c.webdesign.link, lang))}${arrow}</a>` : ''}
         ${d.icoon === 'webapp' ? `<a class="web-link" href="${r.webapps}">${esc(t(c.webapps.link, lang))}${arrow}</a>` : ''}
+        ${d.icoon === 'webapp' && cases.some(isLadle) ? `<a class="web-link" href="#ladle">${ladleCopy[lang].link}${arrow}</a>` : ''}
         <p class="service-price">${esc(t(d.prijs, lang))}</p>
         <a class="btn btn-primary btn-sm" data-service="${esc(t(d.titel, lang))}" href="#contact">${esc(ui.cta)}${arrow}</a>
       </div>`
@@ -607,6 +658,7 @@ export function webdesignPage(ctx) {
   ${sectionHead(lang, 2, { label: page.label, titel: page.vragen }, 'vragen')}
   <div>
     ${(page.faq || []).map(item => `<details><summary>${copy(item.vraag)}</summary><p>${copy(item.antwoord)}</p></details>`).join('')}
+    ${c.werk.cases.some(isLadle) ? `<a class="web-link" href="${r.home}#ladle">${ladleCopy[lang].link}${arrow}</a><br>` : ''}
     <a class="web-link" href="${r.home}#werk">${copy(c.werk.titel)}${arrow}</a>
   </div>
 </section>
@@ -632,7 +684,8 @@ export function webappsPage(ctx) {
   const visible = (c.werk.cases || []).filter(item => item && item.zichtbaar !== false);
   const project = visible.find(item => item.schermen?.some(s => s.afbeelding === '/media/bestelapp-start.png'));
   const screens = project?.schermen.filter(s => s.afbeelding).slice(0, 3) || [];
-  const demo = visible.flatMap(item => item.knoppen || []).find(k => k.url?.match(/^https:\/\/demo\.mobiussystems\.be\/?$/));
+  const ladle = visible.find(isLadle);
+  const demo = ladle?.knoppen.find(k => k.url?.match(/^https:\/\/demo\.mobiussystems\.be\/?$/));
   const offers = (service?.punten || []).map(point => {
     const line = t(point, lang);
     const parts = line.split(/ (?:vanaf|à partir de|from) /u);
@@ -665,11 +718,20 @@ ${project ? `<section class="section-tint">
     </div>
     <div>
       <ul class="checklist">${(project.punten || []).map(point => `<li>${check}<span>${copy(point)}</span></li>`).join('')}</ul>
-      ${demo ? `<a class="web-link" href="${esc(demo.url)}">Ladle · ${copy(demo.tekst)}${arrow}</a>` : ''}
+
     </div>
   </div>
 </section>` : ''}
 <section id="diensten" class="section wrap">
+  ${ladle ? `<div class="app-split ladle-panel" id="ladle">
+    <div class="section-head-main">
+      <p class="eyebrow">${copy(ladle.klant)}</p>
+      <h2>${copy(ladle.titel)}</h2>
+      <p class="lead">${ladleCopy[lang].intro}</p>
+      ${demo ? `<a class="btn btn-primary" href="${esc(demo.url)}">${copy(demo.tekst)}${arrow}</a>` : ''}
+    </div>
+    ${ladleRates(lang)}
+  </div>` : ''}
   ${sectionHead(lang, 1, { label: c.diensten.label, titel: page.kosten, intro: c.diensten.intro }, 'diensten')}
   ${service ? `<p class="web-included">${copy(service.tekst)}</p>
     <ul class="app-offers">${offers.map(({name, price}, index) => `<li>
