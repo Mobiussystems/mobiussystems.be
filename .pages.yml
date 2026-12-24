@@ -415,6 +415,122 @@ content:
               - { name: nl, label: "Nederlands", type: string }
               - { name: fr, label: "Français", type: string }
               - { name: en, label: "English", type: string }
+  - name: webdesign
+    label: "Website laten maken in Dendermonde"
+    type: file
+    path: content/webdesign.json
+    format: json
+    fields:
+      - name: link
+        label: "Link op homepage"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: seo
+        label: "SEO-titel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: description
+        label: "Metabeschrijving"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: label
+        label: "Label"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: titel
+        label: "Paginatitel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: intro
+        label: "Introductie"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: prijzen
+        label: "Prijsknop"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: voorbeeld
+        label: "Bijschrift ontwerp"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: keuze
+        label: "Pakkettitel"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: starter
+        label: "Starter"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: business
+        label: "Business"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: professional
+        label: "Professional"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: vragen
+        label: "Titel vragen"
+        type: object
+        fields:
+          - { name: nl, label: "NL", type: text }
+          - { name: fr, label: "FR", type: text }
+          - { name: en, label: "EN", type: text }
+      - name: faq
+        label: "Veelgestelde vragen"
+        type: object
+        list: true
+        fields:
+          - name: vraag
+            label: "Vraag"
+            type: object
+            fields:
+              - { name: nl, label: "NL", type: text }
+              - { name: fr, label: "FR", type: text }
+              - { name: en, label: "EN", type: text }
+          - name: antwoord
+            label: "Antwoord"
+            type: object
+            fields:
+              - { name: nl, label: "NL", type: text }
+              - { name: fr, label: "FR", type: text }
+              - { name: en, label: "EN", type: text }
   - name: werkwijze
     label: "Werkwijze"
     type: file
