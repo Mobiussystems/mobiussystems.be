@@ -6,9 +6,9 @@ export const LANGS = ['nl', 'fr', 'en'];
 export const DEFAULT_LANG = 'nl';
 
 export const ROUTES = {
-  nl: { home: '/', privacy: '/privacy/', voorwaarden: '/algemene-voorwaarden/', bedankt: '/bedankt/', fout: '/fout/' },
-  fr: { home: '/fr/', privacy: '/fr/confidentialite/', voorwaarden: '/fr/conditions-generales/', bedankt: '/fr/merci/', fout: '/fr/erreur/' },
-  en: { home: '/en/', privacy: '/en/privacy/', voorwaarden: '/en/terms/', bedankt: '/en/thank-you/', fout: '/en/error/' },
+  nl: { home: '/', webdesign: '/website-laten-maken-dendermonde/', privacy: '/privacy/', voorwaarden: '/algemene-voorwaarden/', bedankt: '/bedankt/', fout: '/fout/' },
+  fr: { home: '/fr/', webdesign: '/fr/creation-site-web-termonde/', privacy: '/fr/confidentialite/', voorwaarden: '/fr/conditions-generales/', bedankt: '/fr/merci/', fout: '/fr/erreur/' },
+  en: { home: '/en/', webdesign: '/en/web-design-dendermonde/', privacy: '/en/privacy/', voorwaarden: '/en/terms/', bedankt: '/en/thank-you/', fout: '/en/error/' },
 };
 
 export const LOCALE = { nl: 'nl-BE', fr: 'fr-BE', en: 'en-GB' };
