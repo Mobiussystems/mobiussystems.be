@@ -1595,3 +1595,28 @@ a {
 @media (min-width: 1040px) {
   .app-offers li { grid-template-columns: minmax(0, 1fr) 28% 225px; }
 }
+
+/* Ladle */
+#ladle { scroll-margin-top: 96px; }
+.ladle-panel { margin-bottom: var(--section); }
+.ladle-panel .btn { align-self: flex-start; margin-top: 12px; white-space: normal; text-align: center; max-width: 100%; }
+.ladle-rates {
+  display: grid;
+  gap: 14px;
+  background: #eef2ff;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+  color: var(--body-2);
+  font-size: 15px;
+}
+.ladle-rates strong { color: var(--ink); font-size: 17px; }
+.ladle-choice { display: flex; align-items: center; gap: 16px; }
+.ladle-choice span { flex: 1; }
+.ladle-choice em { font-style: normal; color: var(--muted); }
+.ladle-choice b { display: block; font: 500 clamp(26px,3vw,38px)/1.2 var(--display); color: var(--accent); }
+.ladle-rates small { font-size: 13px; color: var(--muted); }
+.ladle-rates .web-link { margin: 0; justify-self: start; }
+@media (max-width: 480px) {
+  .ladle-choice { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .ladle-choice b { display: inline-block; margin-right: 4px; }
+}
