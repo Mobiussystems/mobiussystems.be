@@ -77,7 +77,7 @@ export function layout(ctx, { pageKey, title, description, body, jsonLd, noindex
   }).join('<span aria-hidden="true">/</span>');
 
   const home = routes.home;
-  const local = pageKey === 'webdesign';
+  const local = pageKey === 'webdesign' || pageKey === 'webapps';
   const contactHref = local ? '#contact' : home + '#contact';
   const navItems = ['diensten', 'werk', 'werkwijze', 'over']
     .map((k) => `<li><a href="${local && k === 'diensten' ? '' : home}#${k}">${esc(ui.nav[k])}</a></li>`)
@@ -329,6 +329,7 @@ export function homePage(ctx) {
           return `<li><strong class="package">${esc(name)} <span>${esc(amount[0])}</span></strong> ${esc(details.slice(amount[0].length).trim())}</li>`;
         }).join('')}</ul>
         ${d.icoon === 'website' ? `<a class="web-link" href="${r.webdesign}">${esc(t(c.webdesign.link, lang))}${arrow}</a>` : ''}
+        ${d.icoon === 'webapp' ? `<a class="web-link" href="${r.webapps}">${esc(t(c.webapps.link, lang))}${arrow}</a>` : ''}
         <p class="service-price">${esc(t(d.prijs, lang))}</p>
         <a class="btn btn-primary btn-sm" data-service="${esc(t(d.titel, lang))}" href="#contact">${esc(ui.cta)}${arrow}</a>
       </div>`
@@ -423,7 +424,7 @@ ${contactSection(ctx)}`;
   });
 }
 
-function contactSection(ctx, selected = null, packages = []) {
+function contactSection(ctx, selected = null, packages = [], page = {}) {
   const { lang, c, settings: s } = ctx;
   const ui = UI[lang];
   const telHref = 'tel:' + s.telefoon.replace(/[^+\d]/g, '');
@@ -431,20 +432,20 @@ function contactSection(ctx, selected = null, packages = []) {
   <div class="section wrap contact-inner">
     <div class="contact-text">
       <p class="eyebrow eyebrow-inverse">${esc(t(c.contact.label, lang))}</p>
-      <h2 id="contact-titel">${esc(t(c.contact.titel, lang))}</h2>
-      <p class="contact-intro">${esc(t(c.contact.intro, lang))}</p>
+      <h2 id="contact-titel">${esc(t(page.contactTitel || c.contact.titel, lang))}</h2>
+      <p class="contact-intro">${esc(t(page.contactIntro || c.contact.intro, lang))}</p>
       <dl class="contact-list">
         <div><dt>${esc(ui.contact.email)}</dt><dd><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></dd></div>
         <div><dt>${esc(ui.contact.telefoon)}</dt><dd><a href="${telHref}">${esc(s.telefoon)}</a></dd></div>
         <div><dt>${esc(ui.contact.adres)}</dt><dd>${esc(s.straat)}, ${esc(s.postcode)} ${esc(s.gemeente)}</dd></div>
       </dl>
     </div>
-    ${contactForm(ctx, selected, packages)}
+    ${contactForm(ctx, selected, packages, page)}
   </div>
 </section>`;
 }
 
-function contactForm(ctx, selected, packages) {
+function contactForm(ctx, selected, packages, page) {
   const { lang } = ctx;
   const f = UI[lang].form;
   const s = ctx.settings;
@@ -476,7 +477,7 @@ function contactForm(ctx, selected, packages) {
       </div>
       <div class="field">
         <label for="c-bericht">${esc(f.bericht)}</label>
-        <textarea id="c-bericht" name="bericht" placeholder="${esc(f.voorbeeld)}" rows="4" required minlength="10" maxlength="5000"></textarea>
+        <textarea id="c-bericht" name="bericht" placeholder="${esc(t(page.voorbeeld, lang) || f.voorbeeld)}" rows="4" required minlength="10" maxlength="5000"></textarea>
       </div>
       <div class="form-foot">
         <button class="btn btn-light btn-lg" type="submit" data-submit>${esc(f.versturen)}${arrow}</button>
@@ -617,6 +618,84 @@ ${contactSection(ctx, service, packages)}`;
       name: t(page.link, lang), url: site.url + r.webdesign,
       provider: { '@type': 'Organization', name: settings.bedrijfsnaam, url: site.url + r.home },
       areaServed: { '@type': 'City', name: 'Dendermonde' }
+    }
+  });
+}
+
+export function webappsPage(ctx) {
+  const { lang, c, site, settings } = ctx;
+  const ui = UI[lang];
+  const r = ROUTES[lang];
+  const page = c.webapps;
+  const copy = field => esc(t(field, lang));
+  const service = c.diensten.items.find(item => item.icoon === 'webapp');
+  const visible = (c.werk.cases || []).filter(item => item && item.zichtbaar !== false);
+  const project = visible.find(item => item.schermen?.some(s => s.afbeelding === '/media/bestelapp-start.png'));
+  const screens = project?.schermen.filter(s => s.afbeelding).slice(0, 3) || [];
+  const demo = visible.flatMap(item => item.knoppen || []).find(k => k.url?.match(/^https:\/\/demo\.mobiussystems\.be\/?$/));
+  const offers = (service?.punten || []).map(point => {
+    const line = t(point, lang);
+    const parts = line.split(/ (?:vanaf|à partir de|from) /u);
+    return { line, name: parts[0], price: line.slice(parts[0].length).trim() };
+  });
+  const packages = offers.map(({ name }) => name);
+  const body = `
+<section class="hero wrap web-hero">
+  <div class="hero-text">
+    <p class="eyebrow">${copy(page.label)}</p>
+    <h1>${copy(page.titel)}</h1>
+    <p class="lead">${copy(page.intro)}</p>
+    <div class="button-row">
+      <a class="btn btn-primary btn-lg" href="#contact">${esc(ui.cta)}${arrow}</a>
+      <a class="btn btn-secondary btn-lg" href="#diensten">${copy(page.prijzen)}</a>
+    </div>
+    <p class="quote-note">${check}${esc(ui.offerteInfo)}</p>
+  </div>
+  ${screens.length === 3 ? `<figure class="app-preview">
+    <div>${screens.map(s => `<div class="screen">${picture(ctx, s.afbeelding, t(s.alt, lang), { sizes: '(max-width: 720px) 36vw, 225px', eager: true })}</div>`).join('')}</div>
+    <figcaption>${copy(project.klant)}</figcaption>
+  </figure>` : heroFigure(lang)}
+</section>
+${project ? `<section class="section-tint">
+  <div class="wrap section app-split">
+    <div class="section-head-main">
+      <p class="eyebrow">${copy(project.categorie)}</p>
+      <h2>${copy(page.caseTitel)}</h2>
+      <p class="lead">${copy(page.caseTekst)}</p>
+    </div>
+    <div>
+      <ul class="checklist">${(project.punten || []).map(point => `<li>${check}<span>${copy(point)}</span></li>`).join('')}</ul>
+      ${demo ? `<a class="web-link" href="${esc(demo.url)}">Ladle · ${copy(demo.tekst)}${arrow}</a>` : ''}
+    </div>
+  </div>
+</section>` : ''}
+<section id="diensten" class="section wrap">
+  ${sectionHead(lang, 1, { label: c.diensten.label, titel: page.kosten, intro: c.diensten.intro }, 'diensten')}
+  ${service ? `<p class="web-included">${copy(service.tekst)}</p>
+    <ul class="app-offers">${offers.map(({name, price}, index) => `<li>
+      <strong>${esc(name)}</strong>
+      <span>${esc(price)}</span>
+      <a class="btn btn-secondary" href="#contact" aria-label="${esc(ui.cta)} — ${esc(name)}" data-service="${esc(packages[index])}">${esc(ui.cta)}${arrow}</a>
+    </li>`).join('')}</ul>
+    <p class="web-cost">${copy(service.prijs)}</p>` : `<a href="${r.home}#diensten">${copy(page.prijzen)}</a>`}
+</section>
+<section class="section-tint">
+  <div class="section wrap web-faq">
+    ${sectionHead(lang, 2, { label: service?.titel || page.label, titel: page.vragen }, 'vragen')}
+    <div>
+      ${(page.faq || []).map(item => `<details><summary>${copy(item.vraag)}</summary><p>${copy(item.antwoord)}</p></details>`).join('')}
+      <a class="web-link" href="${r.webdesign}">${copy(c.webdesign.link)}${arrow}</a>
+    </div>
+  </div>
+</section>
+${contactSection(ctx, service, packages, page)}`;
+  return layout(ctx, {
+    pageKey: 'webapps', title: t(page.seo, lang), description: t(page.description, lang), body,
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'Service',
+      name: t(page.link, lang), url: site.url + r.webapps,
+      provider: { '@type': 'Organization', name: settings.bedrijfsnaam, url: site.url + r.home },
+      areaServed: 'BE'
     }
   });
 }
