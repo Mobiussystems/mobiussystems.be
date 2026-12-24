@@ -96,9 +96,9 @@
         "en": "Can customers order and pay online?"
       },
       "antwoord": {
-        "nl": "Ja. Voor een vereniging in Aalst bouwde ik een bestelapp met online betaling en een QR-code voor de afhaling. Zo’n toepassing krijgt een aparte offerte en zit niet in de websitepakketten.",
-        "fr": "Oui. Pour une association à Alost, j’ai créé une application de commande avec paiement en ligne et code QR pour le retrait. Ce type de projet fait l’objet d’un devis séparé.",
-        "en": "Yes. I built an ordering app for an association in Aalst with online payments and QR codes for collection. This is quoted separately from the website packages."
+        "nl": "Ja. Voor een eetfestijn, fuif of verkoopactie kan je vereniging Ladle gebruiken. Je kiest zelf een vast bedrag per evenement of een tarief per online transactie. Wil je een eigen bestelplatform op maat? Daarvoor maak ik een aparte offerte.",
+        "fr": "Oui. Pour un repas, une soirée ou une vente de soutien, votre association peut utiliser Ladle au forfait par événement ou au tarif par transaction en ligne. Pour une plateforme sur mesure, je prépare un devis séparé.",
+        "en": "Yes. For a dinner, party or fundraiser, your club can use Ladle and choose a flat fee per event or pay per online transaction. I quote separately for custom ordering platforms."
       }
     },
     {
