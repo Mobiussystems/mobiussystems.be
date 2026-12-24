@@ -1514,3 +1514,54 @@ a {
   padding: 10px 6px; min-height: 44px; cursor: pointer; border: 0; border-radius: 8px;
 }
 #analytics-choice button:hover { filter: brightness(.87); }
+
+/* Website laten maken */
+.web-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+.web-link:hover { text-decoration: underline; }
+.web-hero h1 {
+  font-size: clamp(2.1rem, 1.1rem + 3.4vw, 4rem);
+  overflow-wrap: anywhere;
+}
+.garden {
+  flex: 1 1 440px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 42px);
+  border-radius: 20px;
+  background: linear-gradient(130deg, #f1f5ff, #dce5fc);
+}
+.garden .browser { box-shadow: 0 16px 30px -14px #25355755; }
+.garden-art { position: relative; color: #173f32; container-type: inline-size; }
+.garden-art svg { width: 100%; display: block; }
+.garden-art div { position: absolute; inset: 5% 7%; }
+.garden-art b { font-size: 4cqw; font-weight: 500; }
+.garden-art p { font: 9cqw/.98 Georgia, serif; letter-spacing: -.05em; width: 49cqw; margin: 6cqw 0 4cqw; }
+.garden-art span { display: inline-block; background: #173f32; color: white; font-size: 2.6cqw; padding: 1.6cqw 3cqw; border-radius: 2em; }
+.garden figcaption { margin-top: 20px; font: 12px/1.5 var(--mono); color: var(--body-2); text-align: center; }
+.web-included { max-width: 74ch; margin-bottom: 24px; }
+.web-plans h3 { font: 500 23px/1.2 var(--display); }
+.web-amount { font: 500 42px/1 var(--display); letter-spacing: -.04em; color: var(--accent); }
+.web-detail { border-top: 1px solid var(--line); padding-top: 18px; font-size: 15px; color: var(--muted); }
+.web-plans .btn { margin-top: auto; }
+.web-cost { margin-top: 20px; color: var(--muted); }
+.web-faq { display: grid; gap: 40px; align-items: start; }
+.web-faq .section-head { margin: 0; }
+.web-faq details { border-bottom: 1px solid var(--line); }
+.web-faq summary { cursor: pointer; font-size: 18px; font-weight: 500; padding: 20px 0; }
+.web-faq summary::marker { color: var(--accent); }
+.web-faq details p { padding-bottom: 22px; color: var(--muted); }
+.web-faq .web-link { margin-top: 28px; }
+@media (min-width: 900px) {
+  .web-faq { grid-template-columns: 2fr 3fr; }
+}
+@media (max-width: 640px) {
+  .web-hero { gap: 32px; }
+  .garden .browser-bar { height: 24px; }
+  .garden figcaption { margin-top: 12px; }
+}
